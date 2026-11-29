@@ -1,7 +1,7 @@
 # Personal Resume — 个人简历快速编辑与高保真排版系统
 
-> 本仓库已初始化为标准的 **TypeScript + pnpm Monorepo** 工程骨架，并纳入完整的**系统架构设计、前后端开发技术规范、简历数据协议、双模式自定义模板协议标准、预置模板蓝图与 JSON Schema 校验规范**。
-> 开发 Agent 请首先阅读 [AGENTS.md](./AGENTS.md)，随后按相对路径依次阅读全部规范文档并分阶段落地实现。
+> 本仓库为 **TypeScript + pnpm Monorepo** 全栈本地工作台，内置共享数据与双模式模板协议、同构渲染引擎、SQLite 三库物理隔离后端与 React 前端工作台。
+> **AI Agent 加载本仓库后，请首先阅读 [AGENTS.md](./AGENTS.md)**，并按其中的 L0 → L1 → L2 → L3 渐进协议按需查阅 [agent-kb/](./agent-kb/README.md) 面向 Agent 的结构化知识库。
 
 ---
 
@@ -19,34 +19,35 @@
 
 ## 二、仓库目录与 Workspace 包结构
 
-| 路径 | Workspace 包名 / 定位 | 说明 |
-| :--- | :--- | :--- |
-| [AGENTS.md](./AGENTS.md) | Agent 交接入口 | 开发 Agent 必读顺序、架构红线与验收命令 |
-| [packages/protocol](./packages/protocol/README.md) | `@personal-resume/protocol` | 共享 Zod Schema、TypeScript 类型、双语字典与安全校验器 |
-| [packages/renderer](./packages/renderer/README.md) | `@personal-resume/renderer` | 同构渲染引擎（声明式 DSL + 受限 Handlebars），前后端共用 |
-| [apps/server](./apps/server/README.md) | `@personal-resume/server` | Fastify + `better-sqlite3` 三库隔离后端 + Playwright PDF 导出 |
-| [apps/web](./apps/web/README.md) | `@personal-resume/web` | React + Vite + Tailwind 前端工作台（表单/模板广场/定制器/预览/版本 Diff） |
-| [seeds/](./seeds/README.md) | 系统只读初始化种子 | 预置标签字典、6 套预置模板 JSON 与示例基础信息（受 [seeds/manifest.json](./seeds/manifest.json) 管理） |
-| [docs/](./docs/01-architecture-and-tech-spec.md) | 工程与协议规范文档 | 完整架构设计、数据与模板协议、测试规范与工程开发标准 |
-| [schemas/](./schemas/template-protocol.v1.schema.json) | 机器可校验 JSON Schema | Draft 2020-12 标准 Schema，供代码校验与 IDE 提示 |
-| [tests/](./tests/README.md) | 测试用例矩阵、夹具与 E2E | P0/P1 核心验收用例矩阵、跨包测试夹具与 Playwright 端到端测试 |
+| 路径                                                   | Workspace 包名 / 定位        | 说明                                                                                                   |
+| :----------------------------------------------------- | :--------------------------- | :----------------------------------------------------------------------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                               | Agent 第一入口（L0）         | Agent 启动必读的定位总览、5 条架构红线、渐进加载协议与任务路由表                                       |
+| [agent-kb/](./agent-kb/README.md)                      | 面向 Agent 的知识库（L1/L2） | 与真实源码同步的分层知识库（项目总览、代码地图、不变量、领域切片、操作食谱与 `index.json`）            |
+| [packages/protocol](./packages/protocol/README.md)     | `@personal-resume/protocol`  | 共享 Zod Schema、TypeScript 类型、双语字典与安全校验器                                                 |
+| [packages/renderer](./packages/renderer/README.md)     | `@personal-resume/renderer`  | 同构渲染引擎（声明式 DSL + 受限 Handlebars），前后端共用                                               |
+| [apps/server](./apps/server/README.md)                 | `@personal-resume/server`    | Fastify + `better-sqlite3` 三库隔离后端 + Playwright PDF 导出                                          |
+| [apps/web](./apps/web/README.md)                       | `@personal-resume/web`       | React + Vite + Tailwind 前端工作台（表单/模板广场/定制器/预览/版本 Diff）                              |
+| [seeds/](./seeds/README.md)                            | 系统只读初始化种子           | 预置标签字典、6 套预置模板 JSON 与示例基础信息（受 [seeds/manifest.json](./seeds/manifest.json) 管理） |
+| [docs/](./docs/01-architecture-and-tech-spec.md)       | 工程与协议规范文档           | 完整架构设计、数据与模板协议、测试规范与工程开发标准                                                   |
+| [schemas/](./schemas/template-protocol.v1.schema.json) | 机器可校验 JSON Schema       | Draft 2020-12 标准 Schema，供代码校验与 IDE 提示                                                       |
+| [tests/](./tests/README.md)                            | 测试用例矩阵、夹具与 E2E     | P0/P1 核心验收用例矩阵、跨包测试夹具与 Playwright 端到端测试                                           |
 
 ---
 
 ## 三、规范文档导航（全部使用仓库相对路径）
 
-| 序号 | 文档路径 | 核心内容 |
-| :---: | :--- | :--- |
-| 00 | [AGENTS.md](./AGENTS.md) | **开发 Agent 落地执行指引**：阅读顺序、5 条不可违背架构红线、分阶段命令。 |
-| 01 | [docs/01-architecture-and-tech-spec.md](./docs/01-architecture-and-tech-spec.md) | **主技术架构与全栈开发规范**：Monorepo 结构、技术栈、SQLite 三库隔离 DDL、Copy-on-Write 机制、全部 REST API 契约、前端交互规范、Playwright PDF 渲染管线与分阶段验收标准。 |
-| 02 | [docs/02-resume-data-protocol.md](./docs/02-resume-data-protocol.md) | **简历数据协议标准 v1.0**：基础信息、派生草稿与不可变快照的完整 JSON 数据模型、4 种自定义模块规范、中英双语映射与范例。 |
-| 03 | [docs/03-template-protocol-standard.md](./docs/03-template-protocol-standard.md) | **自定义简历模板协议标准与作者指南 v1.0**：面向用户与 AI 的双模式模板编写手册（`declarative` JSON DSL + `custom-html` Handlebars/CSS），含完整范例、安全白名单与 AI 生成 Prompt。 |
-| 04 | [docs/04-preset-templates-and-tags-spec.md](./docs/04-preset-templates-and-tags-spec.md) | **预置岗位标签字典与 6 套预置模板蓝图**：三维标签体系与 6 套精选预置模板的完整视觉与协议配置规范。 |
-| 05 | [docs/05-testing-standard-and-case-spec.md](./docs/05-testing-standard-and-case-spec.md) | **测试体系、测试用例格式与目录规范**：四层测试金字塔、`TC-ID` 编号规则、文档/代码用例标准模板、临时 `DATA_DIR` 隔离铁律与覆盖率门禁。 |
-| 06 | [docs/06-engineering-standards.md](./docs/06-engineering-standards.md) | **项目工程开发与协作标准规范**：TypeScript/命名规范、Conventional Commits、统一错误码字典、PII 日志脱敏、数据库迁移、环境变量与 UI/UX 准则。 |
-| 07 | [tests/cases/core-acceptance-cases.md](./tests/cases/core-acceptance-cases.md) | **核心验收测试用例矩阵（P0/P1）**：覆盖全部安全、隔离、CoW、快照与导出红线的标准化验收清单。 |
-| 08 | [schemas/resume-data.v1.schema.json](./schemas/resume-data.v1.schema.json) | 简历数据协议 JSON Schema（Draft 2020-12）。 |
-| 09 | [schemas/template-protocol.v1.schema.json](./schemas/template-protocol.v1.schema.json) | 自定义模板协议 JSON Schema（Draft 2020-12）。 |
+| 序号 | 文档路径                                                                                 | 核心内容                                                                                                                                                                          |
+| :--: | :--------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  00  | [AGENTS.md](./AGENTS.md) + [agent-kb/](./agent-kb/README.md)                             | **AI Agent 入口与渐进式知识库**：L0 路由、L1 全局总览/真实代码地图/不变量、L2 领域切片与高频操作手册。                                                                            |
+|  01  | [docs/01-architecture-and-tech-spec.md](./docs/01-architecture-and-tech-spec.md)         | **主技术架构与全栈开发规范**：Monorepo 结构、技术栈、SQLite 三库隔离 DDL、Copy-on-Write 机制、全部 REST API 契约、前端交互规范、Playwright PDF 渲染管线与分阶段验收标准。         |
+|  02  | [docs/02-resume-data-protocol.md](./docs/02-resume-data-protocol.md)                     | **简历数据协议标准 v1.0**：基础信息、派生草稿与不可变快照的完整 JSON 数据模型、4 种自定义模块规范、中英双语映射与范例。                                                           |
+|  03  | [docs/03-template-protocol-standard.md](./docs/03-template-protocol-standard.md)         | **自定义简历模板协议标准与作者指南 v1.0**：面向用户与 AI 的双模式模板编写手册（`declarative` JSON DSL + `custom-html` Handlebars/CSS），含完整范例、安全白名单与 AI 生成 Prompt。 |
+|  04  | [docs/04-preset-templates-and-tags-spec.md](./docs/04-preset-templates-and-tags-spec.md) | **预置岗位标签字典与 6 套预置模板蓝图**：三维标签体系与 6 套精选预置模板的完整视觉与协议配置规范。                                                                                |
+|  05  | [docs/05-testing-standard-and-case-spec.md](./docs/05-testing-standard-and-case-spec.md) | **测试体系、测试用例格式与目录规范**：四层测试金字塔、`TC-ID` 编号规则、文档/代码用例标准模板、临时 `DATA_DIR` 隔离铁律与覆盖率门禁。                                             |
+|  06  | [docs/06-engineering-standards.md](./docs/06-engineering-standards.md)                   | **项目工程开发与协作标准规范**：TypeScript/命名规范、Conventional Commits、统一错误码字典、PII 日志脱敏、数据库迁移、环境变量与 UI/UX 准则。                                      |
+|  07  | [tests/cases/core-acceptance-cases.md](./tests/cases/core-acceptance-cases.md)           | **核心验收测试用例矩阵（P0/P1）**：覆盖全部安全、隔离、CoW、快照与导出红线的标准化验收清单。                                                                                      |
+|  08  | [schemas/resume-data.v1.schema.json](./schemas/resume-data.v1.schema.json)               | 简历数据协议 JSON Schema（Draft 2020-12）。                                                                                                                                       |
+|  09  | [schemas/template-protocol.v1.schema.json](./schemas/template-protocol.v1.schema.json)   | 自定义模板协议 JSON Schema（Draft 2020-12）。                                                                                                                                     |
 
 ---
 

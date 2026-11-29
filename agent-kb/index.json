@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "name": "personal-resume",
+    "status": "implemented",
+    "summary": "Local-first, user-isolated personal resume workspace with dual-mode template protocol, Copy-on-Write presets, immutable version snapshots, and Playwright offline PDF export.",
+    "stack": {
+      "runtime": "Node.js >= 20, pnpm >= 9, TypeScript",
+      "shared": [
+        "@personal-resume/protocol (Zod)",
+        "@personal-resume/renderer (Handlebars + Marked + DOMPurify)"
+      ],
+      "server": "@personal-resume/server (Fastify 5 + better-sqlite3 + Playwright Chromium)",
+      "web": "@personal-resume/web (React 18 + Vite + TanStack Query + Zustand + CodeMirror 6 + Tailwind CSS)"
+    }
+  },
+  "progressiveDisclosure": {
+    "L0": ["AGENTS.md"],
+    "L1": [
+      "agent-kb/00-project-brief.md",
+      "agent-kb/01-codebase-map.md",
+      "agent-kb/02-architecture-invariants.md"
+    ],
+    "L2": [
+      "agent-kb/domains/protocol-and-data.md",
+      "agent-kb/domains/rendering-and-pdf.md",
+      "agent-kb/domains/backend-and-storage.md",
+      "agent-kb/domains/frontend-workspace.md",
+      "agent-kb/domains/seeds-and-presets.md",
+      "agent-kb/playbooks/feature-change-recipes.md",
+      "agent-kb/playbooks/verification-and-testing.md",
+      "agent-kb/playbooks/kb-maintenance.md"
+    ],
+    "L3": [
+      "docs/01-architecture-and-tech-spec.md",
+      "docs/02-resume-data-protocol.md",
+      "docs/03-template-protocol-standard.md",
+      "docs/04-preset-templates-and-tags-spec.md",
+      "docs/05-testing-standard-and-case-spec.md",
+      "docs/06-engineering-standards.md",
+      "schemas/resume-data.v1.schema.json",
+      "schemas/template-protocol.v1.schema.json",
+      "tests/cases/core-acceptance-cases.md"
+    ]
+  },
+  "hardInvariants": [
+    "Never commit runtime data/ or *.db* or .env; never write user data into seeds/; never embed local absolute paths.",
+    "data/system/system.db is synced idempotently on startup from seeds/ and reopened readonly; preset edits must Copy-on-Write full definitions to user.db.",
+    "Enforce X-User-Id regex + reserved word blocklist + path prefix check + symlink guard (ensurePlainPath); forbid cross-user DB or asset access.",
+    "Frontend preview and backend PDF share @personal-resume/renderer; preview iframe forbids allow-scripts; custom-html blocks prototype access and sanitizes via DOMPurify; CSS must pass isSafeCss + scopeCss; Playwright PDF runs offline with javaScriptEnabled: false.",
+    "Published versions freeze complete data_snapshot_json + template_snapshot_json; backend logs must never include PII (name, phone, email, resume body, avatar base64)."
+  ],
+  "taskRoutes": [
+    {
+      "taskType": "onboarding-overview",
+      "description": "Understand project purpose, capabilities, real layout, and architectural invariants",
+      "readKb": [
+        "agent-kb/00-project-brief.md",
+        "agent-kb/01-codebase-map.md",
+        "agent-kb/02-architecture-invariants.md"
+      ],
+      "sourceGlobs": ["package.json", "pnpm-workspace.yaml"],
+      "normativeSpecs": ["docs/01-architecture-and-tech-spec.md"]
+    },
+    {
+      "taskType": "protocol-and-schemas",
+      "description": "Modify ResumeData, TemplateProtocol, Tag schemas, i18n labels, or static CSS/HTML security validators",
+      "readKb": [
+        "agent-kb/domains/protocol-and-data.md",
+        "agent-kb/playbooks/feature-change-recipes.md"
+      ],
+      "sourceGlobs": ["packages/protocol/src/**", "schemas/*.json"],
+      "normativeSpecs": ["docs/02-resume-data-protocol.md", "docs/03-template-protocol-standard.md"]
+    },
+    {
+      "taskType": "rendering-and-pdf",
+      "description": "Modify declarative/custom-html rendering, CSS scoping, DOMPurify sanitization, fonts, or Playwright PDF export",
+      "readKb": ["agent-kb/domains/rendering-and-pdf.md", "agent-kb/02-architecture-invariants.md"],
+      "sourceGlobs": [
+        "packages/renderer/src/**",
+        "apps/server/src/pdf.ts",
+        "apps/server/public/fonts/**"
+      ],
+      "normativeSpecs": [
+        "docs/01-architecture-and-tech-spec.md",
+        "docs/03-template-protocol-standard.md"
+      ]
+    },
+    {
+      "taskType": "backend-api-and-db",
+      "description": "Modify Fastify routes, SQLite three-DB store, migrations, Copy-on-Write templates, drafts, versions, diff, or SPA static serving",
+      "readKb": [
+        "agent-kb/domains/backend-and-storage.md",
+        "agent-kb/02-architecture-invariants.md",
+        "agent-kb/playbooks/feature-change-recipes.md"
+      ],
+      "sourceGlobs": [
+        "apps/server/src/index.ts",
+        "apps/server/src/app.ts",
+        "apps/server/src/web.ts",
+        "apps/server/src/db/**"
+      ],
+      "normativeSpecs": [
+        "docs/01-architecture-and-tech-spec.md",
+        "docs/06-engineering-standards.md"
+      ]
+    },
+    {
+      "taskType": "frontend-workspace",
+      "description": "Modify React pages, routes, Zustand/TanStack Query state, A4 iframe preview, or CodeMirror template editor",
+      "readKb": [
+        "agent-kb/domains/frontend-workspace.md",
+        "agent-kb/playbooks/feature-change-recipes.md"
+      ],
+      "sourceGlobs": ["apps/web/src/**", "apps/server/src/web.ts"],
+      "normativeSpecs": [
+        "docs/01-architecture-and-tech-spec.md",
+        "docs/06-engineering-standards.md"
+      ]
+    },
+    {
+      "taskType": "seeds-and-presets",
+      "description": "Add or update preset templates, 3D role/style/stage tags, or demo profiles",
+      "readKb": ["agent-kb/domains/seeds-and-presets.md"],
+      "sourceGlobs": ["seeds/**", "apps/server/src/db/store.ts"],
+      "normativeSpecs": ["docs/04-preset-templates-and-tags-spec.md"]
+    },
+    {
+      "taskType": "verification-and-testing",
+      "description": "Run unit/integration/E2E tests, verify TC-ID acceptance criteria, troubleshoot environment, or check pre-commit gates",
+      "readKb": ["agent-kb/playbooks/verification-and-testing.md"],
+      "sourceGlobs": ["packages/*/src/*.test.ts", "apps/*/src/*.test.ts", "tests/e2e/**"],
+      "normativeSpecs": [
+        "docs/05-testing-standard-and-case-spec.md",
+        "tests/cases/core-acceptance-cases.md"
+      ]
+    },
+    {
+      "taskType": "kb-maintenance",
+      "description": "Update AGENTS.md or agent-kb/ after architectural, route, schema, or API changes",
+      "readKb": ["agent-kb/playbooks/kb-maintenance.md"],
+      "sourceGlobs": ["AGENTS.md", "agent-kb/**"],
+      "normativeSpecs": ["docs/06-engineering-standards.md"]
+    }
+  ],
+  "commands": {
+    "install": "pnpm install",
+    "buildShared": "pnpm build:shared",
+    "dev": "pnpm dev",
+    "build": "pnpm build",
+    "startSingleProcess": "pnpm start",
+    "typecheck": "pnpm typecheck",
+    "test": "pnpm test",
+    "testUnit": "pnpm test:unit",
+    "testIntegration": "pnpm test:integration",
+    "testE2e": "pnpm test:e2e",
+    "formatCheck": "pnpm format:check",
+    "installChromium": "pnpm --filter @personal-resume/server exec playwright install chromium"
+  }
+}
