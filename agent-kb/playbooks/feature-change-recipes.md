@@ -1,6 +1,6 @@
 # Playbook: 跨层功能改动食谱（Feature Change Recipes）
 
-> 本手册针对 6 类最高频的跨层改动，列出**精确必须同步触及的文件清单与防踩坑检查点**，避免遗漏某层导致构建/类型/运行期不一致。
+> 本手册针对 6 类最高频的跨层改动，列出**精确必须同步触及的文件清单与防踩坑检查点**，避免遗漏某层导致构建/类型/运行期不一致。编码命名与提交流程请配合阅读 [development-standards.md](./development-standards.md) 与 [git-workflow.md](./git-workflow.md)。
 
 ---
 
