@@ -708,6 +708,36 @@
   overflow: auto;
   font-size: 0.85rem;
 }
+.prompt-source {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  margin: 0;
+}
+.prompt-toolbar {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cold-start-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.cold-start-copy {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1 1 24rem;
+}
+.cold-start-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+}
 
 @media (max-width: 970px) {
   .section-rail {

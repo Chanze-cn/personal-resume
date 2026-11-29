@@ -14,6 +14,7 @@ import {
   type Confirmation,
 } from './components';
 import { ResumeFields } from './ResumeFields';
+import { ColdStartBanner, ColdStartPromptButton } from './ColdStartPrompt';
 import { useAction, useResource, useTranslate, useWorkspace } from './state';
 import { useEditorGuard } from './use-editor-guard';
 
@@ -167,6 +168,7 @@ export function ProfilePage() {
           'Keep your experience and contact details in one place. New résumés start here.',
         )}
       >
+        <ColdStartPromptButton />
         <button className="button" onClick={() => setManaging(true)}>
           <Settings2 size={17} />
           {t('Manage profile')}
@@ -208,6 +210,7 @@ export function ProfilePage() {
           {edited ? t('You have unsaved changes') : t('Saved on this device')}
         </span>
       </div>
+      {data.work.length === 0 && data.projects.length === 0 && <ColdStartBanner />}
       {!managing && <ErrorMessage message={action.error} />}
       <fieldset className="editor-lock" disabled={action.pending}>
         <ResumeFields

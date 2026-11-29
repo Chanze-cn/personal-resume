@@ -55,7 +55,9 @@
 - `TemplateEditorPage` 通过 `React.lazy` 懒加载，避免把 CodeMirror 6 打包进首屏主包。
 - `templateJsonLint` 将 `validateRenderableTemplate` 返回的 `ValidationIssue.path` 精确映射到 JSON Lezer AST 节点区间，在编辑器内实时高亮错误（同时覆盖 Zod 协议错误、安全 CSS/HTML 违规与 Handlebars 编译语法错误）。
 - `templateFieldLint` 用于在 `custom-html` 模式下对独立的 Handlebars 模板框与 CSS 框做定点诊断。
-- **隐藏耦合提醒（`TemplateTools.tsx`）**：`ProtocolHelp` 通过 Vite `?raw` 直接读取 `docs/03-template-protocol-standard.md`，用正则提取其中的 ` ```json ` 示例和「请严格按照 Personal Resume」开头的 AI Prompt 引用块。修改 `docs/03-template-protocol-standard.md` 格式时必须验证模板广场的「协议帮助/导入范例」解析未受破坏。
+- **隐藏耦合提醒（`TemplateTools.tsx` & `ColdStartPrompt.tsx`）**：
+  - `ProtocolHelp` 通过 Vite `?raw` 直接读取 `docs/03-template-protocol-standard.md`，用正则提取其中的 ` ```json ` 示例和「请严格按照 Personal Resume」开头的 AI Prompt 引用块。修改 `docs/03-template-protocol-standard.md` 格式时必须验证模板广场的「协议帮助/导入范例」解析未受破坏。
+  - `cold-start-prompt.ts`（供 `ColdStartPrompt.tsx` 调用）通过 Vite `?raw` 读取 `docs/08-cold-start-material-prompt.md`，按 `<!-- prompt:zh-CN:start -->` / `<!-- prompt:en-US:start -->` 注释标记提取中英双语冷启动通用提示词供基础信息页一键复制。修改 `docs/08-cold-start-material-prompt.md` 时务必保留注释标记并运行 `cold-start-prompt.test.ts`。
 
 ## Studio 提案与目标岗位
 
