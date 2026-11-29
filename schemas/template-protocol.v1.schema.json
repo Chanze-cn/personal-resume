@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-resume.local/schemas/template-protocol.v1.schema.json",
+  "title": "Personal Resume Template Protocol v1.0",
+  "description": "Dual-mode (Declarative JSON DSL + Custom Handlebars HTML/CSS) Resume Template Protocol Specification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "id", "mode", "meta", "page", "tokens"],
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "declarative" } } },
+      "then": { "required": ["declarative"] }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "custom-html" } } },
+      "then": { "required": ["customHtml"] }
+    }
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-_]{2,63}$"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["declarative", "custom-html"]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nameZh",
+        "nameEn",
+        "descriptionZh",
+        "descriptionEn",
+        "author",
+        "version",
+        "supportedLocales",
+        "recommendedTags",
+        "capabilities"
+      ],
+      "properties": {
+        "nameZh": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionZh": { "type": "string", "maxLength": 400 },
+        "descriptionEn": { "type": "string", "maxLength": 400 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "supportedLocales": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["zh-CN", "en-US"] }
+        },
+        "recommendedTags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supportsAvatar",
+            "supportsTwoColumn",
+            "atsFriendly",
+            "supportsCustomSections"
+          ],
+          "properties": {
+            "supportsAvatar": { "type": "boolean" },
+            "supportsTwoColumn": { "type": "boolean" },
+            "atsFriendly": { "type": "boolean" },
+            "supportsCustomSections": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "orientation", "marginMm", "backgroundColor", "pagination"],
+      "properties": {
+        "size": { "type": "string", "enum": ["A4", "Letter"] },
+        "orientation": { "type": "string", "enum": ["portrait"] },
+        "marginMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["top", "right", "bottom", "left"],
+          "properties": {
+            "top": { "type": "number", "minimum": 0, "maximum": 35 },
+            "right": { "type": "number", "minimum": 0, "maximum": 35 },
+            "bottom": { "type": "number", "minimum": 0, "maximum": 35 },
+            "left": { "type": "number", "minimum": 0, "maximum": 35 }
+          }
+        },
+        "backgroundColor": { "$ref": "#/$defs/hexColor" },
+        "pagination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "avoidBreakInsideItems",
+            "keepHeadingWithNext",
+            "showPageNumbers",
+            "pageNumberPosition",
+            "pageNumberFormat"
+          ],
+          "properties": {
+            "avoidBreakInsideItems": { "type": "boolean" },
+            "keepHeadingWithNext": { "type": "boolean" },
+            "showPageNumbers": { "type": "boolean" },
+            "pageNumberPosition": {
+              "type": "string",
+              "enum": ["bottom-left", "bottom-center", "bottom-right"]
+            },
+            "pageNumberFormat": { "type": "string", "maxLength": 40 }
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors", "typography", "spacing", "shape"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary",
+            "secondary",
+            "accent",
+            "textPrimary",
+            "textSecondary",
+            "textMuted",
+            "border",
+            "surface",
+            "sidebarBg",
+            "sidebarText",
+            "sidebarMuted",
+            "badgeBg",
+            "badgeText"
+          ],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "secondary": { "$ref": "#/$defs/hexColor" },
+            "accent": { "$ref": "#/$defs/hexColor" },
+            "textPrimary": { "$ref": "#/$defs/hexColor" },
+            "textSecondary": { "$ref": "#/$defs/hexColor" },
+            "textMuted": { "$ref": "#/$defs/hexColor" },
+            "border": { "$ref": "#/$defs/hexColor" },
+            "surface": { "$ref": "#/$defs/hexColor" },
+            "sidebarBg": { "$ref": "#/$defs/hexColor" },
+            "sidebarText": { "$ref": "#/$defs/hexColor" },
+            "sidebarMuted": { "$ref": "#/$defs/hexColor" },
+            "badgeBg": { "$ref": "#/$defs/hexColor" },
+            "badgeText": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fontFamilyHeading",
+            "fontFamilyBody",
+            "fontFamilyMono",
+            "nameSizePt",
+            "headlineSizePt",
+            "sectionTitleSizePt",
+            "itemTitleSizePt",
+            "bodySizePt",
+            "metaSizePt",
+            "lineHeight",
+            "headingWeight",
+            "letterSpacingHeading"
+          ],
+          "properties": {
+            "fontFamilyHeading": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "fontFamilyBody": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "fontFamilyMono": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "nameSizePt": { "type": "number", "minimum": 14, "maximum": 36 },
+            "headlineSizePt": { "type": "number", "minimum": 8, "maximum": 20 },
+            "sectionTitleSizePt": { "type": "number", "minimum": 9, "maximum": 18 },
+            "itemTitleSizePt": { "type": "number", "minimum": 8, "maximum": 16 },
+            "bodySizePt": { "type": "number", "minimum": 7.5, "maximum": 14 },
+            "metaSizePt": { "type": "number", "minimum": 7, "maximum": 12 },
+            "lineHeight": { "type": "number", "minimum": 1.15, "maximum": 2.0 },
+            "headingWeight": { "type": "integer", "enum": [500, 600, 700, 800] },
+            "letterSpacingHeading": { "type": "string", "maxLength": 20 }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sectionGapPx",
+            "itemGapPx",
+            "paragraphGapPx",
+            "bulletGapPx",
+            "columnGapPx",
+            "containerPaddingPx"
+          ],
+          "properties": {
+            "sectionGapPx": { "type": "number", "minimum": 4, "maximum": 40 },
+            "itemGapPx": { "type": "number", "minimum": 2, "maximum": 30 },
+            "paragraphGapPx": { "type": "number", "minimum": 0, "maximum": 20 },
+            "bulletGapPx": { "type": "number", "minimum": 0, "maximum": 16 },
+            "columnGapPx": { "type": "number", "minimum": 0, "maximum": 48 },
+            "containerPaddingPx": { "type": "number", "minimum": 0, "maximum": 48 }
+          }
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "borderRadiusPx",
+            "avatarRadius",
+            "avatarSizePx",
+            "dividerStyle",
+            "dividerWidthPx"
+          ],
+          "properties": {
+            "borderRadiusPx": { "type": "number", "minimum": 0, "maximum": 24 },
+            "avatarRadius": { "type": "string", "enum": ["circle", "rounded", "square"] },
+            "avatarSizePx": { "type": "number", "minimum": 40, "maximum": 120 },
+            "dividerStyle": { "type": "string", "enum": ["solid", "dashed", "dotted", "none"] },
+            "dividerWidthPx": { "type": "number", "minimum": 0, "maximum": 4 }
+          }
+        }
+      }
+    },
+    "declarative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout", "header", "sectionHeading", "sections"],
+      "properties": {
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sidebarWidthPercent",
+            "sidebarFullHeight",
+            "headerPlacement",
+            "sidebarSections",
+            "mainSections",
+            "unassignedSectionTarget"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "single-column",
+                "two-column-left",
+                "two-column-right",
+                "top-banner-two-column",
+                "editorial-split"
+              ]
+            },
+            "sidebarWidthPercent": { "type": "number", "minimum": 18, "maximum": 45 },
+            "sidebarFullHeight": { "type": "boolean" },
+            "headerPlacement": { "type": "string", "enum": ["top", "sidebar", "main"] },
+            "sidebarSections": { "type": "array", "items": { "type": "string" } },
+            "mainSections": { "type": "array", "items": { "type": "string" } },
+            "unassignedSectionTarget": { "type": "string", "enum": ["main", "sidebar"] }
+          }
+        },
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "variant",
+            "showAvatar",
+            "avatarPosition",
+            "showHeadline",
+            "showBirthDate",
+            "showJobStatus",
+            "showExpectedSalary",
+            "showIcons",
+            "contactLayout",
+            "contactSeparator",
+            "backgroundStyle",
+            "bottomBorder",
+            "paddingPx"
+          ],
+          "properties": {
+            "variant": {
+              "type": "string",
+              "enum": [
+                "centered",
+                "left-right-split",
+                "banner-solid",
+                "sidebar-profile",
+                "minimal-ats"
+              ]
+            },
+            "showAvatar": { "type": "boolean" },
+            "avatarPosition": { "type": "string", "enum": ["left", "right", "top"] },
+            "showHeadline": { "type": "boolean" },
+            "showBirthDate": { "type": "boolean" },
+            "showJobStatus": { "type": "boolean" },
+            "showExpectedSalary": { "type": "boolean" },
+            "showIcons": { "type": "boolean" },
+            "contactLayout": { "type": "string", "enum": ["inline-wrap", "grid-2col", "stacked"] },
+            "contactSeparator": { "type": "string", "maxLength": 6 },
+            "backgroundStyle": {
+              "type": "string",
+              "enum": ["none", "surface", "primary-solid", "accent-tint"]
+            },
+            "bottomBorder": { "type": "boolean" },
+            "paddingPx": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["top", "right", "bottom", "left"],
+              "properties": {
+                "top": { "type": "number", "minimum": 0, "maximum": 60 },
+                "right": { "type": "number", "minimum": 0, "maximum": 60 },
+                "bottom": { "type": "number", "minimum": 0, "maximum": 60 },
+                "left": { "type": "number", "minimum": 0, "maximum": 60 }
+              }
+            }
+          }
+        },
+        "sectionHeading": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["variant", "uppercase", "showIcon", "accentWidthPx", "paddingBottomPx", "marginBottomPx"],
+          "properties": {
+            "variant": {
+              "type": "string",
+              "enum": [
+                "underline",
+                "underline-accent",
+                "left-bar",
+                "pill-badge",
+                "uppercase-divider",
+                "clean"
+              ]
+            },
+            "uppercase": { "type": "boolean" },
+            "showIcon": { "type": "boolean" },
+            "accentWidthPx": { "type": "number", "minimum": 1, "maximum": 8 },
+            "paddingBottomPx": { "type": "number", "minimum": 0, "maximum": 16 },
+            "marginBottomPx": { "type": "number", "minimum": 2, "maximum": 24 }
+          }
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dateFormat", "bulletStyle", "work", "projects", "education", "skills", "summary", "genericCustom"],
+          "properties": {
+            "dateFormat": {
+              "type": "string",
+              "enum": ["YYYY.MM", "YYYY/MM", "YYYY-MM", "MMM YYYY", "YYYY年M月"]
+            },
+            "bulletStyle": {
+              "type": "string",
+              "enum": ["disc", "dash", "arrow", "square", "none"]
+            },
+            "work": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant", "datePosition", "showLocation", "showDepartment", "showTags", "tagStyle", "boldPrimaryField"],
+              "properties": {
+                "variant": { "$ref": "#/$defs/entryVariant" },
+                "datePosition": { "type": "string", "enum": ["right", "below", "left-col"] },
+                "showLocation": { "type": "boolean" },
+                "showDepartment": { "type": "boolean" },
+                "showTags": { "type": "boolean" },
+                "tagStyle": { "$ref": "#/$defs/tagStyle" },
+                "boldPrimaryField": { "type": "string", "enum": ["company", "position"] }
+              }
+            },
+            "projects": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant", "datePosition", "showRole", "showUrl", "showTechStack", "tagStyle"],
+              "properties": {
+                "variant": { "$ref": "#/$defs/entryVariant" },
+                "datePosition": { "type": "string", "enum": ["right", "below", "left-col"] },
+                "showRole": { "type": "boolean" },
+                "showUrl": { "type": "boolean" },
+                "showTechStack": { "type": "boolean" },
+                "tagStyle": { "$ref": "#/$defs/tagStyle" }
+              }
+            },
+            "education": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant", "datePosition", "showGpa", "showCourses"],
+              "properties": {
+                "variant": { "$ref": "#/$defs/entryVariant" },
+                "datePosition": { "type": "string", "enum": ["right", "below", "left-col"] },
+                "showGpa": { "type": "boolean" },
+                "showCourses": { "type": "boolean" }
+              }
+            },
+            "skills": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant", "columns", "showProficiency"],
+              "properties": {
+                "variant": {
+                  "type": "string",
+                  "enum": ["grouped-list", "tag-pills", "progress-bars", "grid-2col"]
+                },
+                "columns": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "showProficiency": { "type": "boolean" }
+              }
+            },
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant", "showHighlights"],
+              "properties": {
+                "variant": { "type": "string", "enum": ["plain", "left-quote", "highlight-box"] },
+                "showHighlights": { "type": "boolean" }
+              }
+            },
+            "genericCustom": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["timelineVariant", "listVariant", "tagsVariant"],
+              "properties": {
+                "timelineVariant": { "$ref": "#/$defs/entryVariant" },
+                "listVariant": { "type": "string", "enum": ["key-value-inline", "two-column-row", "bullet-list"] },
+                "tagsVariant": { "type": "string", "enum": ["tag-pills", "grouped-list"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "customHtml": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "htmlTemplate", "css", "fallbackToGenericCustomSections"],
+      "properties": {
+        "engine": { "const": "handlebars" },
+        "htmlTemplate": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "css": { "type": "string", "maxLength": 100000 },
+        "fallbackToGenericCustomSections": { "type": "boolean" }
+      }
+    },
+    "customCss": {
+      "type": "string",
+      "maxLength": 50000
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+    },
+    "entryVariant": {
+      "type": "string",
+      "enum": ["classic-two-line", "compact-inline", "timeline", "card", "left-date-column"]
+    },
+    "tagStyle": {
+      "type": "string",
+      "enum": ["subtle-pill", "outlined", "mono-chip", "plain-text"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "personal-resume",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first, user-isolated personal resume builder with dual-mode template protocol, immutable version history, and Playwright high-fidelity PDF export.",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @personal-resume/server --filter @personal-resume/web dev",
+    "dev:server": "pnpm --filter @personal-resume/server dev",
+    "dev:web": "pnpm --filter @personal-resume/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  }
+}

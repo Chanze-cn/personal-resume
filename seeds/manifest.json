@@ -1,0 +1,18 @@
+{
+  "seedVersion": "1.0.0",
+  "resumeSchemaVersion": "1.0",
+  "templateProtocolVersion": "1.0",
+  "tagsFile": "tags.json",
+  "demoProfiles": {
+    "zh-CN": "demo-profile.zh.json",
+    "en-US": "demo-profile.en.json"
+  },
+  "templates": [
+    "templates/tech-modern-clean.json",
+    "templates/tech-sidebar-pro.json",
+    "templates/product-executive.json",
+    "templates/creative-editorial.json",
+    "templates/finance-classic-ats.json",
+    "templates/academic-campus-fresh.json"
+  ]
+}

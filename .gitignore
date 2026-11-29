@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# ============================================================
+# USER ISOLATION & RUNTIME DATA (STRICTLY FORBIDDEN IN GIT)
+# ============================================================
+# All runtime SQLite databases (system runtime db, user registry,
+# and every user's isolated SQLite database & uploaded assets)
+# MUST NOT be committed to Git.
+#
+# System read-only seed data lives under `seeds/` and IS committed.
+# On startup, the server initializes `data/system/system.db`
+# idempotently from `seeds/`.
+# ============================================================
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs & OS artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.playwright/
+test-results/
+playwright-report/
