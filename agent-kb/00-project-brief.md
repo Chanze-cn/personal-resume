@@ -41,6 +41,7 @@ flowchart LR
 | **简历派生与实时预览**   | 从基础留档 / 历史版本 / 现有草稿派生；支持局部编辑与 `overwrite-all`/`merge-sections` 同步；前端 150ms 防抖同构渲染、50%~150% 缩放与适合宽度、分页参考虚线、页码开关覆盖                                                         | `apps/server/src/db/resumes.ts`, `apps/web/src/resumes.tsx`, `apps/web/src/components.tsx`                   |
 | **不可变版本与 Diff**    | 发布版本严格递增 `vN`，同时冻结 `data_snapshot_json`、`template_snapshot_json` 与 `content_hash`；支持递归结构化 Diff（含带 `id` 数组的顺序变化 `.$order`）；支持回滚覆写草稿或派生新草稿（通过 `draft_templates` 冻结模板快照） | `apps/server/src/db/resumes.ts`                                                                              |
 | **高保真导出与双语**     | Playwright Chromium 复用实例池（并发信号量 + 空闲回收）、头像 Base64 内联、本地 `.woff2` 字体加载、零外网隔离导出 ATS 友好 PDF；浏览器直接打印兜底；界面与简历全链路支持 `zh-CN` / `en-US`                                       | `packages/renderer/src/*`, `apps/server/src/pdf.ts`, `apps/web/src/state.ts`                                 |
+| **AI 辅助与审批**        | MCP Dry-run 动作、布局和 ATS 硬检查、目标 JD 与提案审批、离线文档解析、BYOK/Ollama 工作台 Copilot                                                                                                                                | `packages/mcp-server`、`apps/server/src/{ai-actions,layout-telemetry,doc-ingest}.ts`、`apps/server/src/ai/`  |
 
 ---
 

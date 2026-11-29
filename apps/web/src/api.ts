@@ -66,7 +66,13 @@ export interface Difference {
 }
 export type WorkspaceTag = Tag & { source: 'system' | 'user' };
 
-async function request(path: string, id?: string, method = 'GET', data?: unknown) {
+async function request(
+  path: string,
+  id?: string,
+  method = 'GET',
+  data?: unknown,
+  signal?: AbortSignal,
+) {
   const headers = new Headers();
   if (id) headers.set('X-User-Id', id);
   if (data !== undefined && !(data instanceof FormData))
@@ -74,6 +80,7 @@ async function request(path: string, id?: string, method = 'GET', data?: unknown
   const response = await fetch('/api/v1' + path, {
     method,
     headers,
+    signal,
     body: data instanceof FormData ? data : data !== undefined ? JSON.stringify(data) : undefined,
   });
   if (!response.ok) {
@@ -115,3 +122,95 @@ export function download(blob: Blob, filename: string) {
 }
 export const saveJson = (input: unknown, filename: string) =>
   download(new Blob([JSON.stringify(input, null, 2)], { type: 'application/json' }), filename);
+
+export interface TargetJd {
+  id: string;
+  resumeId: string;
+  companyName: string;
+  roleTitle: string;
+  rawText: string;
+  parsedJson: Partial<
+    Record<'mustHaveSkills' | 'niceToHaveSkills' | 'implicitPainPoints' | 'skillClusters', string[]>
+  >;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface AiProposal {
+  id: string;
+  targetType: 'profile' | 'resume' | 'template';
+  targetId: string;
+  baseHash: string;
+  patch: Record<string, unknown>;
+  diff: Difference['changes'];
+  rationale: string;
+  status: 'pending' | 'applied' | 'rejected';
+  createdAt: string;
+  resolvedAt: string | null;
+}
+export const pendingProposalsPath = (targetType: AiProposal['targetType'], targetId: string) =>
+  '/proposals?' + new URLSearchParams({ targetType, targetId, status: 'pending' });
+export interface EvidenceNote {
+  id: string;
+  relatedSection: string;
+  relatedItemId: string | null;
+  factSummary: string;
+  metricSource: string;
+  verifiedByUser: boolean;
+  createdAt: string;
+}
+export interface ParsedDocument {
+  format: 'pdf' | 'docx' | 'md' | 'txt';
+  charCount: number;
+  truncated: boolean;
+  paragraphs: string[];
+  rawText: string;
+}
+
+export interface AiStatus {
+  configured: boolean;
+  provider: string;
+  model: string;
+  localOffline: boolean;
+  piiRedaction: boolean;
+}
+export type ChatMessage = { role: 'user' | 'assistant'; content: string };
+export type QuickAction =
+  'elicit' | 'analyze-jd' | 'optimize-layout' | 'red-team-audit' | 'interview-prep';
+type ChatInput = {
+  contextType: 'profile' | 'resume';
+  resumeId?: string;
+  messages: ChatMessage[];
+  quickAction?: QuickAction;
+};
+export type AiChatEvent =
+  | { event: 'session_meta'; data: Omit<AiStatus, 'configured'> }
+  | { event: 'text_delta'; data: { delta: string } }
+  | { event: 'tool_start' | 'tool_result'; data: { toolName: string; summary: string } }
+  | { event: 'subagent_start' | 'subagent_done'; data: { agent: string } }
+  | {
+      event: 'proposal_created';
+      data: {
+        proposalId: string;
+        targetType: AiProposal['targetType'];
+        targetId: string;
+        rationale: string;
+        diffCount: number;
+      };
+    }
+  | { event: 'error'; data: { code: string; message: string } }
+  | { event: 'done'; data: { stepsUsed: number } };
+
+export function aiStatus(id: string) {
+  return api<AiStatus>('/ai/status', id);
+}
+
+export async function streamAiChat(
+  id: string,
+  input: ChatInput,
+  signal: AbortSignal,
+  receive: (event: AiChatEvent) => void,
+) {
+  const response = await request('/ai/chat', id, 'POST', input, signal);
+  const { readAiChat } = await import('./ai-chat-stream');
+  await readAiChat(response, signal, receive);
+}

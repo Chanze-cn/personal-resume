@@ -1,3 +1,28 @@
+import { prepareCopilot, quickActions, type ChatInput, type CopilotEvent } from './ai/copilot.js';
+import { aiConfig, aiStatus, createAiProvider, type AiProvider } from './ai/provider.js';
+import { parseDocument } from './doc-ingest.js';
+import {
+  applyProposal,
+  createEvidenceNote,
+  createProposal,
+  deleteEvidenceNote,
+  deleteTargetJd,
+  getTargetJd,
+  listEvidenceNotes,
+  listProposals,
+  rejectProposal,
+  upsertTargetJd,
+} from './db/ai-store.js';
+import { inspectLayoutMetrics } from './layout-telemetry.js';
+import {
+  getProfileIndex,
+  getProfileSection,
+  patchProfileItem,
+  patchResumeSection,
+  syncDraftFromProfileAction,
+  recommendTemplatesAction,
+  tweakTemplateCowAction,
+} from './ai-actions.js';
 import { validateRenderableTemplate } from '@personal-resume/renderer';
 import Fastify, { type FastifyRequest } from 'fastify';
 import multipart from '@fastify/multipart';
@@ -104,7 +129,13 @@ const userSummary = (user: User) => ({
 });
 
 export async function createApp(
-  config: { dataDir?: string; logger?: boolean; webRoot?: string } = {},
+  config: {
+    dataDir?: string;
+    logger?: boolean;
+    logStream?: { write(message: string): void };
+    webRoot?: string;
+    ai?: { env?: NodeJS.ProcessEnv; provider?: AiProvider };
+  } = {},
 ) {
   const store = createStore(
     config.dataDir ?? process.env.DATA_DIR ?? fileURLToPath(new URL('data/', root)),
@@ -112,8 +143,11 @@ export async function createApp(
   const { system, registry } = store;
   const fonts = localFonts();
   const pdf = pdfService(fonts);
+  const ai = aiConfig(config.ai?.env);
   const app = Fastify({
-    logger: config.logger ? { level: process.env.LOG_LEVEL ?? 'info' } : false,
+    logger: config.logger
+      ? { level: process.env.LOG_LEVEL ?? 'info', stream: config.logStream }
+      : false,
     logController: new Fastify.LogController({ disableRequestLogging: true }),
     bodyLimit: 10_000_000,
   });
@@ -234,6 +268,221 @@ export async function createApp(
           const current = user(id);
           contexts.set(request, current.id);
           registry.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(now(), current.id);
+        });
+        scoped.get('/ai/status', () => ok(aiStatus(ai)));
+        scoped.post('/ai/chat', async (req, reply) => {
+          const { contextType, resumeId, messages, quickAction } = body(req);
+          if (
+            (contextType !== 'profile' && contextType !== 'resume') ||
+            (contextType === 'resume' && typeof resumeId !== 'string') ||
+            (contextType === 'profile' && resumeId !== undefined) ||
+            (quickAction !== undefined && !quickActions.some((action) => action === quickAction)) ||
+            !Array.isArray(messages) ||
+            messages.length > 40 ||
+            (!messages.length && quickAction === undefined)
+          )
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          const input: ChatInput = {
+            contextType,
+            resumeId: resumeId === undefined ? undefined : requiredText(resumeId, 100),
+            quickAction: quickAction as ChatInput['quickAction'],
+            messages: messages.map((entry) => {
+              const { role, content } = values(entry);
+              if (role !== 'user' && role !== 'assistant')
+                throw new ApiError(400, 'VALIDATION_ERROR');
+              return { role, content: requiredText(content, 100_000) };
+            }),
+          };
+          if (input.messages.reduce((length, entry) => length + entry.content.length, 0) > 250_000)
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          const abort = new AbortController();
+          const database = () => db(req);
+          const userId = contexts.get(req)!;
+          const emit = ({ event, data }: CopilotEvent) => {
+            if (abort.signal.aborted || reply.raw.destroyed) return;
+            if (reply.raw.writableLength > 500_000) {
+              abort.abort();
+              reply.raw.destroy();
+              return;
+            }
+            reply.raw.write('event: ' + event + '\ndata: ' + json(data) + '\n\n');
+          };
+          const run = prepareCopilot({
+            system,
+            database,
+            config: ai,
+            provider: config.ai?.provider ?? createAiProvider(ai),
+            input,
+            signal: abort.signal,
+            emit,
+            inspect: (input) =>
+              inspectLayoutMetrics(pdf, fonts, {
+                ...input,
+                data: inlineAvatar(store, database(), userId, input.data),
+              }),
+          });
+          const cancel = () => abort.abort();
+          reply.raw.once('close', cancel);
+          req.raw.once('aborted', cancel);
+          reply.hijack();
+          for (const [header, value] of Object.entries(reply.getHeaders())) {
+            if (typeof value === 'string' || typeof value === 'number' || Array.isArray(value))
+              reply.raw.setHeader(header, value);
+          }
+          reply.raw.writeHead(200, {
+            'content-type': 'text/event-stream; charset=utf-8',
+            'cache-control': 'no-cache, no-transform',
+            connection: 'keep-alive',
+          });
+          try {
+            await run();
+          } catch (error) {
+            const code = error instanceof ApiError ? error.code : 'AI_CHAT_FAILED';
+            emit({ event: 'error', data: { code, message: code } });
+          } finally {
+            req.raw.off('aborted', cancel);
+            if (!reply.raw.destroyed) reply.raw.end();
+          }
+        });
+        scoped.get('/ai/profile/index', (req) => ok(getProfileIndex(db(req))));
+        scoped.get('/ai/profile/sections/:sectionKey', (req) =>
+          ok(getProfileSection(db(req), params(req).sectionKey!)),
+        );
+        scoped.post('/ai/profile/patch', (req) => ok(patchProfileItem(db(req), body(req))));
+        scoped.post('/ai/resumes/:id/patch', (req) =>
+          ok(patchResumeSection(system, db(req), params(req).id!, body(req))),
+        );
+        scoped.post('/ai/resumes/:id/sync-profile', (req) =>
+          ok(syncDraftFromProfileAction(system, db(req), params(req).id!, body(req))),
+        );
+        scoped.get('/ai/templates/recommend', (req) => {
+          const q = query(req);
+          if (
+            q.atsFriendlyOnly !== undefined &&
+            q.atsFriendlyOnly !== 'true' &&
+            q.atsFriendlyOnly !== 'false'
+          )
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          if (q.locale !== undefined) locale(q.locale);
+          if (q.mode !== undefined && q.mode !== 'declarative' && q.mode !== 'custom-html')
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          return ok(
+            recommendTemplatesAction(system, db(req), {
+              ...q,
+              tagIds: typeof q.tagIds === 'string' ? q.tagIds.split(',').filter(Boolean) : q.tagIds,
+              atsFriendlyOnly: q.atsFriendlyOnly === 'true',
+            }),
+          );
+        });
+        scoped.post('/ai/templates/:id/tweak-cow', (req) =>
+          ok(tweakTemplateCowAction(system, db(req), params(req).id!, body(req))),
+        );
+        scoped.post('/resumes/:id/inspect-layout', async (req) => {
+          const database = db(req);
+          const draft = draftDetail(system, database, draftRow(database, params(req).id!));
+          const { targetPages, jdKeywords } = body(req);
+          if (targetPages !== undefined && typeof targetPages !== 'number')
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          return ok(
+            await inspectLayoutMetrics(pdf, fonts, {
+              data: inlineAvatar(store, database, contexts.get(req)!, draft.data),
+              template: draft.template,
+              locale: draft.locale,
+              includePageNumbers: draft.includePageNumbers ?? undefined,
+              targetPages,
+              jdKeywords: stringList(jdKeywords),
+            }),
+          );
+        });
+        scoped.get('/resumes/:id/jd', (req) => ok(getTargetJd(db(req), params(req).id!)));
+        scoped.put('/resumes/:id/jd', (req) => {
+          const { companyName, roleTitle, rawText, parsedJson } = body(req);
+          const parsed = values(parsedJson);
+          const keys = [
+            'mustHaveSkills',
+            'niceToHaveSkills',
+            'implicitPainPoints',
+            'skillClusters',
+          ] as const;
+          if (Object.keys(parsed).some((key) => !keys.some((supported) => supported === key)))
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          return ok(
+            upsertTargetJd(db(req), params(req).id!, {
+              companyName: text(companyName, ''),
+              roleTitle: text(roleTitle, ''),
+              rawText: requiredText(rawText, 100_000),
+              parsedJson: Object.fromEntries(
+                keys.flatMap((key) =>
+                  parsed[key] === undefined ? [] : [[key, stringList(parsed[key])]],
+                ),
+              ),
+            }),
+          );
+        });
+        scoped.delete('/resumes/:id/jd', (req) => ok(deleteTargetJd(db(req), params(req).id!)));
+        scoped.get('/proposals', (req) => {
+          const { targetType, targetId, status } = query(req);
+          if (
+            targetType !== undefined &&
+            targetType !== 'profile' &&
+            targetType !== 'resume' &&
+            targetType !== 'template'
+          )
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          if (
+            status !== undefined &&
+            status !== 'pending' &&
+            status !== 'applied' &&
+            status !== 'rejected'
+          )
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          return ok(
+            listProposals(db(req), { targetType, targetId: optionalText(targetId), status }),
+          );
+        });
+        scoped.post('/proposals', (req, reply) => {
+          const { targetType, targetId, patch, rationale } = body(req);
+          if (targetType !== 'profile' && targetType !== 'resume' && targetType !== 'template')
+            throw new ApiError(400, 'VALIDATION_ERROR');
+          return reply.code(201).send(
+            ok(
+              createProposal(system, db(req), {
+                targetType,
+                targetId: requiredText(targetId),
+                patch: values(patch),
+                rationale: text(rationale, '', 5000),
+              }),
+            ),
+          );
+        });
+        scoped.post('/proposals/:proposalId/apply', (req) =>
+          ok(applyProposal(system, db(req), params(req).proposalId!)),
+        );
+        scoped.post('/proposals/:proposalId/reject', (req) =>
+          ok(rejectProposal(db(req), params(req).proposalId!)),
+        );
+        scoped.get('/evidence-notes', (req) => ok(listEvidenceNotes(db(req))));
+        scoped.post('/evidence-notes', (req, reply) => {
+          const { relatedSection, relatedItemId, factSummary, metricSource } = body(req);
+          return reply.code(201).send(
+            ok(
+              createEvidenceNote(db(req), {
+                relatedSection: requiredText(relatedSection),
+                relatedItemId: optionalText(relatedItemId),
+                factSummary: requiredText(factSummary, 5000),
+                metricSource: text(metricSource, '', 5000),
+              }),
+            ),
+          );
+        });
+        scoped.delete('/evidence-notes/:noteId', (req) =>
+          ok(deleteEvidenceNote(db(req), params(req).noteId!)),
+        );
+        scoped.post('/profile/parse-document', async (req) => {
+          if (!req.isMultipart()) throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE');
+          const file = await req.file();
+          if (!file) throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE');
+          return ok(await parseDocument(file.filename, await file.toBuffer()));
         });
         scoped.get('/fonts', () => ok(fonts));
         scoped.get('/profile', (req) => ok(getProfile(db(req))));

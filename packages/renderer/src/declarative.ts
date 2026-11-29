@@ -268,7 +268,7 @@ export function renderSection(
       );
   }
   const configHeading = config?.sectionHeading;
-  return `<section class="resume-section"><h2 class="resume-section-heading ${configHeading?.variant ?? 'underline'}">
+  return `<section class="resume-section" data-section="${escape(section.key)}"><h2 class="resume-section-heading ${configHeading?.variant ?? 'underline'}">
   ${configHeading?.showIcon ? '<span aria-hidden="true">◇</span> ' : ''}${escape(section.title)}</h2><div class="section-content">${content}</div></section>`;
 }
 

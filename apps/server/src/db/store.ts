@@ -207,6 +207,10 @@ export function createStore(dataDir: string): Store {
           db.exec(migration('user', '002-resume-page-options.sql'));
           db.prepare('INSERT INTO schema_migrations VALUES (2, ?)').run(now());
         }
+        if (!db.prepare('SELECT 1 FROM schema_migrations WHERE version=3').get()) {
+          db.exec(migration('user', '003-ai-native.sql'));
+          db.prepare('INSERT INTO schema_migrations VALUES (3, ?)').run(now());
+        }
       }).immediate();
       db.prepare(
         "INSERT OR IGNORE INTO master_profiles (id,data_json,updated_at) VALUES ('primary',?,?)",

@@ -70,3 +70,7 @@
 2. 新增模板 JSON 到 `seeds/templates/<template-id>.json`，确保 `id` 与文件名一致且 `meta.recommendedTags` 均在 `seeds/tags.json` 中存在。
 3. 在 `seeds/manifest.json` 的 `templates` 数组中登记路径，并按需更新 `seedVersion`。
 4. 运行 `pnpm test` 验证 `createStore()` 启动强校验与幂等同步通过，同步更新 `agent-kb/domains/seeds-and-presets.md`。
+
+## 变更 Copilot 写动作
+
+在 `ai/copilot.ts` 的当前上下文工具中登记 `propose_*`，复用 `db/ai-store.ts` 验证并保存待审提案。Web 提案卡片调用独立审批 API，事务校验当前目标指纹后保存。只读 Subagent 使用独立工具列表，测试应覆盖上游历史隔离及未知工具拒绝。

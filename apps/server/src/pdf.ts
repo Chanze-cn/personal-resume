@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser, type Page } from 'playwright';
 import { renderResumeHtml, type RenderFont } from '@personal-resume/renderer';
 import type { Locale, ResumeData, TemplateProtocol } from '@personal-resume/protocol';
 import { ApiError, type Db, type Store } from './db/store.js';
@@ -64,55 +64,59 @@ export function pdfService(fonts: RenderFont[]) {
     if (active) await (await active.catch(() => undefined))?.close();
   }
 
+  async function withIsolatedPage<T>(code: string, run: (page: Page) => Promise<T>) {
+    if (concurrent >= limit) await new Promise<void>((resolve) => waiting.push(resolve));
+    else concurrent++;
+    clearTimeout(idle);
+    try {
+      browser ??= chromium.launch({ channel: 'chromium' }).catch(() => {
+        browser = undefined;
+        throw new ApiError(503, code);
+      });
+      const context = await (await browser).newContext({ javaScriptEnabled: false, offline: true });
+      try {
+        await context.route('**/*', (route) => route.abort());
+        const page = await context.newPage();
+        return await run(page);
+      } finally {
+        await context.close();
+      }
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else concurrent--;
+      if (!concurrent) {
+        idle = setTimeout(() => {
+          void close().catch(() => {});
+        }, idleTimeout);
+        idle.unref();
+      }
+    }
+  }
   return {
     ready: () => existsSync(chromium.executablePath()),
     close,
+    withIsolatedPage,
     async export(
       data: ResumeData,
       template: TemplateProtocol,
       locale: Locale,
       options: { scale?: number; includePageNumbers?: boolean } = {},
     ) {
-      if (concurrent >= limit) await new Promise<void>((resolve) => waiting.push(resolve));
-      else concurrent++;
-      clearTimeout(idle);
-      try {
-        browser ??= chromium.launch({ channel: 'chromium' }).catch(() => {
-          browser = undefined;
-          throw new ApiError(503, 'PDF_ENGINE_UNAVAILABLE');
+      return withIsolatedPage('PDF_ENGINE_UNAVAILABLE', async (page) => {
+        const { html } = renderResumeHtml(data, template, {
+          locale,
+          includePageNumbers: options.includePageNumbers,
+          fonts,
         });
-        const context = await (
-          await browser
-        ).newContext({ javaScriptEnabled: false, offline: true });
-        try {
-          await context.route('**/*', (route) => route.abort());
-          const page = await context.newPage();
-          const { html } = renderResumeHtml(data, template, {
-            locale,
-            includePageNumbers: options.includePageNumbers,
-            fonts,
-          });
-          await page.setContent(html, { waitUntil: 'load' });
-          return await page.pdf({
-            format: template.page.size,
-            printBackground: true,
-            preferCSSPageSize: true,
-            scale: options.scale,
-          });
-        } finally {
-          await context.close();
-        }
-      } finally {
-        const next = waiting.shift();
-        if (next) next();
-        else concurrent--;
-        if (!concurrent) {
-          idle = setTimeout(() => {
-            void close().catch(() => {});
-          }, idleTimeout);
-          idle.unref();
-        }
-      }
+        await page.setContent(html, { waitUntil: 'load' });
+        return await page.pdf({
+          format: template.page.size,
+          printBackground: true,
+          preferCSSPageSize: true,
+          scale: options.scale,
+        });
+      });
     },
   };
 }

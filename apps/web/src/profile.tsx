@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArchiveIcon, Check, Download, ImagePlus, Settings2, UserRound } from 'lucide-react';
 import type { ResumeData } from '@personal-resume/protocol';
@@ -99,6 +99,8 @@ export function AvatarEditor({
   );
 }
 
+const CopilotSidebar = lazy(() => import('./CopilotSidebar'));
+
 export function ProfilePage() {
   const t = useTranslate();
   const { id, language } = useWorkspace();
@@ -106,6 +108,7 @@ export function ProfilePage() {
   const [managing, setManaging] = useState(false);
   const archives = useResource<Archive[]>('/profile/archives', managing);
   const client = useQueryClient();
+  const [showCopilot, setShowCopilot] = useState(false);
   const action = useAction();
   const [edited, setEdited] = useState<ResumeData>();
   const [archive, setArchive] = useState(true);
@@ -178,7 +181,25 @@ export function ProfilePage() {
           <Check size={17} />
           {action.pending ? t('Saving…') : t('Save profile')}
         </button>
+        <button
+          className="button"
+          type="button"
+          aria-expanded={showCopilot}
+          onClick={() => setShowCopilot((open) => !open)}
+        >
+          AI Copilot
+        </button>
       </Title>
+      {showCopilot && (
+        <Suspense fallback={<Loading />}>
+          <CopilotSidebar
+            contextType="profile"
+            unsaved={!!edited}
+            onClose={() => setShowCopilot(false)}
+          />
+        </Suspense>
+      )}
+
       <div className="editor-meta" role="status">
         <Pill>
           {t('Profile revision')} {revision}

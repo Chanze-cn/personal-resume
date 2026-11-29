@@ -56,3 +56,23 @@
 - **高频错误码**：`VALIDATION_ERROR(400)`、`INVALID_USER_ID(400)`、`CONFIRMATION_REQUIRED(400)`、`NO_SECTIONS_SELECTED(400)`、`UNKNOWN_SECTION(400)`、`UNKNOWN_TAG(400)`、`VERSION_RESUME_MISMATCH(400)`、`USER_CONTEXT_REQUIRED(401)`、`INVALID_USER_PATH(403)`、`SYSTEM_RESOURCE_READONLY(403)`、`FORBIDDEN_ASSET_ACCESS(403)`、`USER_NOT_FOUND / TEMPLATE_NOT_FOUND / RESUME_NOT_FOUND / VERSION_NOT_FOUND / ARCHIVE_NOT_FOUND / TAG_NOT_FOUND / ASSET_NOT_FOUND (404)`、`USER_ALREADY_EXISTS / TEMPLATE_IN_USE (409)`、`PAYLOAD_TOO_LARGE(413)`、`UNSUPPORTED_MEDIA_TYPE(415)`、`PDF_ENGINE_UNAVAILABLE(503)`。
 - **CORS 边界**：`app.ts` 仅放行 `^https?://(?:localhost|127\.0\.0\.1)(?::\d+)?$`。
 - **单进程 SPA 托管（`apps/server/src/web.ts`）**：`node apps/server/dist/index.js --web` 仅注册 `apps/web/dist/assets/*.{js,css}` 与白名单前端路由列表。**新增任何 SPA 路由时必须同步添加到 `web.ts` 第 23 行数组**。
+
+## AI 原子动作与布局测量
+
+- `/api/v1/ai/profile/{index,sections/:sectionKey,patch}` 提供目录、区块、增量修改。明确提交档案时自动留档。
+- `POST /api/v1/ai/resumes/:id/{patch,sync-profile}` 修改或同步草稿。版本 Diff 与 Dry-run 共用 `db/diff.ts`。
+- `GET /api/v1/ai/templates/recommend` 按语言、模式、标签和 ATS 能力推荐模板。`POST /api/v1/ai/templates/:id/tweak-cow` 校验并保存用户模板。
+- `POST /api/v1/resumes/:id/inspect-layout` 使用同构渲染与离线 Chromium 上下文。
+
+## 提案审批与文档导入
+
+- 用户库迁移 `003-ai-native.sql` 注册 `target_jds`、`ai_proposals` 与 `evidence_notes`。草稿删除时级联清除关联 JD。
+- `db/ai-store.ts` 在 `POST /api/v1/proposals` 预演并冻结变更 Diff 和当前目标 SHA-256。采纳路径在同一个写事务中检查状态和指纹并执行保存。已结束的提案返回 `PROPOSAL_ALREADY_RESOLVED`，目标变化或被删除时返回 `PROPOSAL_STALE`。
+- `/api/v1/resumes/:id/jd` 管理草稿绑定的 JD，`/api/v1/evidence-notes` 管理已核实事实。
+- `POST /api/v1/profile/parse-document` 在本地解析单个 ≤5 MiB 的 PDF、DOCX、Markdown 或文本文件，返回分段文本及截断标记。
+
+## 工作台 Copilot
+
+- `GET /api/v1/ai/status` 返回 provider、模型、离线及脱敏状态。
+- `POST /api/v1/ai/chat` 通过 SSE 返回增量文本、工具执行状态、只读评审状态、待审提案与结束事件。连接断开时取消上游模型请求。
+- `ai/copilot.ts` 在进程内使用当前工作区的动作和存储函数。写工具仅创建 `ai_proposals`，采纳继续走独立事务审批。

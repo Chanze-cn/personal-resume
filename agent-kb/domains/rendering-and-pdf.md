@@ -56,3 +56,7 @@ renderResumeHtml(resume: ResumeData, template: TemplateProtocol, options: Render
 
 - `packages/renderer` 必须是**严格纯函数**（禁止 `node:fs`、网络或修改入参），因为它会同时被浏览器 Vite 打包与 Node 后端加载。
 - 修改 `documentCss()` 中与页面尺寸/边距相关样式时，需同时确认 `@media screen`（前端预览纸张与分页参考虚线）与 `@page`（打印/PDF 输出）的一致性。
+
+## 布局遥测
+
+声明式区块输出 `data-section` 锚点。`layout-telemetry.ts` 通过 `pdfService.withIsolatedPage` 复用 PDF 的 Chromium 池和离线安全策略，测量打印样式下的内容高度、区块占比和长条目。无锚点的自定义 HTML 返回空的区块指标以及 `NO_SECTION_ANCHORS`。

@@ -56,3 +56,11 @@
 - `templateJsonLint` 将 `validateRenderableTemplate` 返回的 `ValidationIssue.path` 精确映射到 JSON Lezer AST 节点区间，在编辑器内实时高亮错误（同时覆盖 Zod 协议错误、安全 CSS/HTML 违规与 Handlebars 编译语法错误）。
 - `templateFieldLint` 用于在 `custom-html` 模式下对独立的 Handlebars 模板框与 CSS 框做定点诊断。
 - **隐藏耦合提醒（`TemplateTools.tsx`）**：`ProtocolHelp` 通过 Vite `?raw` 直接读取 `docs/03-template-protocol-standard.md`，用正则提取其中的 ` ```json ` 示例和「请严格按照 Personal Resume」开头的 AI Prompt 引用块。修改 `docs/03-template-protocol-standard.md` 格式时必须验证模板广场的「协议帮助/导入范例」解析未受破坏。
+
+## Studio 提案与目标岗位
+
+`StudioPage.tsx` 使用按工作区隔离的待审查询展示计数。 `AiProposalsDrawer.tsx` 按需加载并展示持久化提案 Diff，采纳或拒绝后刷新当前工作区查询。草稿存在本地未保存编辑时，采纳按钮禁用。`TargetJdEditor.tsx` 在工作台内编辑、保存和移除绑定 JD。
+
+## Copilot 侧栏
+
+`ProfilePage` 与 `StudioPage` 通过 `React.lazy` 加载 `CopilotSidebar.tsx`。侧栏使用 `api.ts` / `ai-chat-stream.ts` 消费 SSE，内联提案卡片复用 M2 审批操作。工作区 `<main key={id}>` 切换时卸载侧栏并取消请求，重新进入时建立空对话。

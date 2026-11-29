@@ -1,4 +1,5 @@
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { TargetJdEditor } from './TargetJdEditor';
+import { lazy, Suspense, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -21,7 +22,9 @@ import {
   api,
   binary,
   download,
+  pendingProposalsPath,
   saveJson,
+  type AiProposal,
   type Draft,
   type Profile,
   type Template,
@@ -47,6 +50,9 @@ import { TagFilter } from './TemplateTools';
 import { useAction, useResource, useLocalizedText, useTranslate, useWorkspace } from './state';
 import { useEditorGuard } from './use-editor-guard';
 
+const AiProposalsDrawer = lazy(() => import('./AiProposalsDrawer'));
+const CopilotSidebar = lazy(() => import('./CopilotSidebar'));
+
 export function StudioPage() {
   const { id: resumeId } = useParams();
   const { id, language } = useWorkspace();
@@ -54,6 +60,11 @@ export function StudioPage() {
   const localized = useLocalizedText();
   const path = `/resumes/${resumeId}`;
   const resource = useResource<Draft>(path);
+  const proposals = useResource<AiProposal[]>(
+    pendingProposalsPath('resume', resumeId ?? ''),
+    !!resumeId,
+  );
+  const [showProposals, setShowProposals] = useState(false);
   const [tab, setTab] = useState<'content' | 'template' | 'settings'>('content');
   const [view, setView] = useState<'edit' | 'preview'>('edit');
   const [tags, setTags] = useState<string[]>([]);
@@ -66,6 +77,7 @@ export function StudioPage() {
   const profile = useResource<Profile>('/profile', dialog === 'sync');
   const health = useResource<{ playwrightReady: boolean }>('/health');
   const client = useQueryClient();
+  const [showCopilot, setShowCopilot] = useState(false);
   const action = useAction();
   const [draft, setDraft] = useState<Draft>();
   const [guides, setGuides] = useState(false);
@@ -237,7 +249,26 @@ export function StudioPage() {
             {t('Export JSON')}
           </button>
         </Popover>
+        <button
+          className="button"
+          type="button"
+          aria-expanded={showCopilot}
+          onClick={() => setShowCopilot((open) => !open)}
+        >
+          AI Copilot
+        </button>
       </Title>
+      {showCopilot && (
+        <Suspense fallback={<Loading />}>
+          <CopilotSidebar
+            contextType="resume"
+            resumeId={value.id}
+            unsaved={!!draft}
+            onClose={() => setShowCopilot(false)}
+          />
+        </Suspense>
+      )}
+
       <div className="studio-status">
         <div className="editor-meta" role="status">
           <Pill tone="accent">
@@ -250,6 +281,12 @@ export function StudioPage() {
           </span>
         </div>
         <div className="actions">
+          <button
+            className="button button-quiet button-small"
+            onClick={() => setShowProposals(true)}
+          >
+            {localized('待审提案', 'Pending proposals')} ({proposals.data?.length ?? 0})
+          </button>
           <Link className="button button-quiet button-small" to={`${path}/versions`}>
             <History size={16} />
             {t('Version history')}
@@ -264,6 +301,16 @@ export function StudioPage() {
           </button>
         </div>
       </div>
+      <TargetJdEditor key={value.id} resumeId={value.id} />
+      {showProposals && (
+        <Suspense fallback={<Loading />}>
+          <AiProposalsDrawer
+            resumeId={value.id}
+            unsaved={!!draft}
+            onClose={() => setShowProposals(false)}
+          />
+        </Suspense>
+      )}
       {health.data?.playwrightReady === false && (
         <p className="alert alert-info">{t('Save as PDF through Print résumé in More actions.')}</p>
       )}

@@ -18,6 +18,8 @@ it('renders a self-contained printable resume with localized dates', () => {
   const { html } = renderResumeHtml(resume, declarative!, { locale: 'en-US' });
   expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
   expect(html).toContain('@page');
+  expect(html).toContain('data-section="work"');
+  expect(html).toContain('data-section="custom:oss"');
   expect(html).toContain('Present');
   expect(html).not.toContain('<script');
   expect(html).not.toContain('Certifications</h2>');
