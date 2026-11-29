@@ -92,21 +92,32 @@ flowchart TB
 ```text
 personal-resume/
 ├── .editorconfig                       # 统一编码与缩进规范
-├── .gitignore                          # 严格屏蔽 data/ 与 *.db*
+├── .env.example                        # 环境变量默认值模板（✅ 提交 Git）
+├── .gitignore                          # 严格屏蔽 data/、.env 与 *.db*
 ├── .npmrc                              # pnpm peer 依赖配置
+├── .prettierrc.json                    # 代码格式化统一规则
+├── .prettierignore
 ├── AGENTS.md                           # 开发 Agent 交接入口与架构红线
-├── package.json                        # Root workspace scripts (dev, build, test, typecheck)
+├── package.json                        # Root workspace scripts (dev, build, test, format, typecheck)
 ├── pnpm-workspace.yaml                 # packages/*, apps/*
 ├── tsconfig.base.json                  # 严格 TypeScript 公共基线配置
 ├── README.md                           # 仓库总览与相对路径导航
-├── docs/                               # 本架构与协议规范文档（✅ 提交 Git）
+├── docs/                               # 本架构、协议、测试与工程规范文档（✅ 提交 Git）
 │   ├── 01-architecture-and-tech-spec.md
 │   ├── 02-resume-data-protocol.md
 │   ├── 03-template-protocol-standard.md
-│   └── 04-preset-templates-and-tags-spec.md
+│   ├── 04-preset-templates-and-tags-spec.md
+│   ├── 05-testing-standard-and-case-spec.md
+│   └── 06-engineering-standards.md
 ├── schemas/                            # 标准 JSON Schema（✅ 提交 Git）
 │   ├── resume-data.v1.schema.json
 │   └── template-protocol.v1.schema.json
+├── tests/                              # 跨包测试用例文档、共享夹具与 Playwright E2E（✅ 提交 Git）
+│   ├── README.md
+│   ├── cases/
+│   │   └── core-acceptance-cases.md    # P0/P1 核心验收用例矩阵
+│   ├── fixtures/                       # 共享合法/非法/XSS 测试夹具
+│   └── e2e/                            # 全栈端到端 Playwright 测试
 ├── seeds/                              # 系统只读初始化种子数据（✅ 提交 Git，禁止用户编辑）
 │   ├── README.md
 │   ├── manifest.json                   # 种子清单与版本号（seedVersion: "1.0.0"）
@@ -519,10 +530,12 @@ CREATE TABLE IF NOT EXISTS user_assets (
 | `GET` | `/api/v1/resumes` | 获取当前用户所有简历工作副本列表 | 无 | `ResumeDocumentSummary[]`（含关联模板名、版本数、是否落后于基础信息 `isProfileOutdated`） |
 | `POST` | `/api/v1/resumes` | 新建简历工作副本（从当前 Master Profile 派生，或从指定版本派生） | `{ title, targetRole?, templateId, locale?, fromVersionId? }` | `ResumeDocumentDetail` |
 | `GET` | `/api/v1/resumes/:id` | 获取简历工作副本完整数据（含当前绑定的完整模板定义） | 无 | `ResumeDocumentDetail` |
-| `PUT` | `/api/v1/resumes/:id` | 保存简历微调内容、切换模板、切换语言或调整模块显隐排序 | `{ title?, targetRole?, templateId?, locale?, data?: ResumeData }` | `ResumeDocumentDetail` |
+| `PUT` | `/api/v1/resumes/:id` | 保存简历微调内容、切换模板、切换语言或调整模块显隐排序 | `{ title?, targetRole?, templateId?, locale?, data?: ResumeData, includePageNumbers?: boolean \| null }` | `ResumeDocumentDetail` |
 | `POST` | `/api/v1/resumes/:id/sync-profile` | 将 Master Profile 的最新改动同步到当前简历工作副本 | `{ strategy: 'overwrite-all' \| 'merge-sections', sections?: string[] }` | `ResumeDocumentDetail` |
 | `DELETE` | `/api/v1/resumes/:id` | 删除简历及其所有历史版本 | 无 | `{ deletedId }` |
 | `POST` | `/api/v1/resumes/:id/export/pdf` | 直接导出当前工作副本的高保真 PDF | `{ scale?, includePageNumbers? }` | `application/pdf` 二进制流（`Content-Disposition: attachment`） |
+
+草稿的 `includePageNumbers` 为 `null` 时使用模板页码设置。局部同步保留其余模块的内容，并在仍有模块未同步到当前基础信息修订时保留更新提示。
 
 #### F. 简历版本管理与历史追溯（需 `X-User-Id`）
 
@@ -657,6 +670,7 @@ export function renderResumeHtml(
   - [ ] 完成简历生成与派生微调工作台（内容裁剪/局部改写/同步基础信息/实时换模板/A4 缩放与分页线/发布新版本/导出 PDF/浏览器打印）。
   - [ ] 完成版本历史时间轴、快照精确预览、双版本 Diff 对比、回滚/派生与历史版本导出。
 - **Phase 5：全链路验收**
-  - [ ] `pnpm typecheck`、`pnpm test`、`pnpm build` 全部通过。
+  - [ ] 参照 [05-testing-standard-and-case-spec.md](./05-testing-standard-and-case-spec.md) 与 [core-acceptance-cases.md](../tests/cases/core-acceptance-cases.md)，所有 P0/P1 用例 100% 自动化通过并满足覆盖率门禁。
+  - [ ] 参照 [06-engineering-standards.md](./06-engineering-standards.md)，`pnpm typecheck`、`pnpm test`、`pnpm build` 与 `pnpm format:check` 全部通过。
   - [ ] 6 套预置模板在中、英文模式下视觉美观精致，导出 PDF 文本可选中（ATS 友好），无文字截断或错位。
   - [ ] 运行 `git status` 确认 `data/` 下无任何用户数据库文件被跟踪。

@@ -13,6 +13,8 @@
 3. [docs/02-resume-data-protocol.md](./docs/02-resume-data-protocol.md) + [schemas/resume-data.v1.schema.json](./schemas/resume-data.v1.schema.json) — 简历数据协议 v1.0
 4. [docs/03-template-protocol-standard.md](./docs/03-template-protocol-standard.md) + [schemas/template-protocol.v1.schema.json](./schemas/template-protocol.v1.schema.json) — 双模式自定义模板协议 v1.0
 5. [docs/04-preset-templates-and-tags-spec.md](./docs/04-preset-templates-and-tags-spec.md) + [seeds/manifest.json](./seeds/manifest.json) — 预置三维岗位标签体系与 6 套预置精美模板蓝图
+6. [docs/05-testing-standard-and-case-spec.md](./docs/05-testing-standard-and-case-spec.md) + [tests/cases/core-acceptance-cases.md](./tests/cases/core-acceptance-cases.md) — 四层测试目录规范、用例格式（`TC-ID`）与 P0/P1 必测验收矩阵
+7. [docs/06-engineering-standards.md](./docs/06-engineering-standards.md) + [.env.example](./.env.example) + [.prettierrc.json](./.prettierrc.json) — 编码与命名标准、Conventional Commits、统一错误码字典与 PII 日志脱敏规范
 
 ---
 

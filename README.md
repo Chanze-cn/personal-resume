@@ -27,8 +27,9 @@
 | [apps/server](./apps/server/README.md) | `@personal-resume/server` | Fastify + `better-sqlite3` 三库隔离后端 + Playwright PDF 导出 |
 | [apps/web](./apps/web/README.md) | `@personal-resume/web` | React + Vite + Tailwind 前端工作台（表单/模板广场/定制器/预览/版本 Diff） |
 | [seeds/](./seeds/README.md) | 系统只读初始化种子 | 预置标签字典、6 套预置模板 JSON 与示例基础信息（受 [seeds/manifest.json](./seeds/manifest.json) 管理） |
-| [docs/](./docs/01-architecture-and-tech-spec.md) | 工程与协议规范文档 | 完整架构设计、数据协议、模板协议指南与预置模板视觉蓝图 |
+| [docs/](./docs/01-architecture-and-tech-spec.md) | 工程与协议规范文档 | 完整架构设计、数据与模板协议、测试规范与工程开发标准 |
 | [schemas/](./schemas/template-protocol.v1.schema.json) | 机器可校验 JSON Schema | Draft 2020-12 标准 Schema，供代码校验与 IDE 提示 |
+| [tests/](./tests/README.md) | 测试用例矩阵、夹具与 E2E | P0/P1 核心验收用例矩阵、跨包测试夹具与 Playwright 端到端测试 |
 
 ---
 
@@ -41,8 +42,11 @@
 | 02 | [docs/02-resume-data-protocol.md](./docs/02-resume-data-protocol.md) | **简历数据协议标准 v1.0**：基础信息、派生草稿与不可变快照的完整 JSON 数据模型、4 种自定义模块规范、中英双语映射与范例。 |
 | 03 | [docs/03-template-protocol-standard.md](./docs/03-template-protocol-standard.md) | **自定义简历模板协议标准与作者指南 v1.0**：面向用户与 AI 的双模式模板编写手册（`declarative` JSON DSL + `custom-html` Handlebars/CSS），含完整范例、安全白名单与 AI 生成 Prompt。 |
 | 04 | [docs/04-preset-templates-and-tags-spec.md](./docs/04-preset-templates-and-tags-spec.md) | **预置岗位标签字典与 6 套预置模板蓝图**：三维标签体系与 6 套精选预置模板的完整视觉与协议配置规范。 |
-| 05 | [schemas/resume-data.v1.schema.json](./schemas/resume-data.v1.schema.json) | 简历数据协议 JSON Schema（Draft 2020-12）。 |
-| 06 | [schemas/template-protocol.v1.schema.json](./schemas/template-protocol.v1.schema.json) | 自定义模板协议 JSON Schema（Draft 2020-12）。 |
+| 05 | [docs/05-testing-standard-and-case-spec.md](./docs/05-testing-standard-and-case-spec.md) | **测试体系、测试用例格式与目录规范**：四层测试金字塔、`TC-ID` 编号规则、文档/代码用例标准模板、临时 `DATA_DIR` 隔离铁律与覆盖率门禁。 |
+| 06 | [docs/06-engineering-standards.md](./docs/06-engineering-standards.md) | **项目工程开发与协作标准规范**：TypeScript/命名规范、Conventional Commits、统一错误码字典、PII 日志脱敏、数据库迁移、环境变量与 UI/UX 准则。 |
+| 07 | [tests/cases/core-acceptance-cases.md](./tests/cases/core-acceptance-cases.md) | **核心验收测试用例矩阵（P0/P1）**：覆盖全部安全、隔离、CoW、快照与导出红线的标准化验收清单。 |
+| 08 | [schemas/resume-data.v1.schema.json](./schemas/resume-data.v1.schema.json) | 简历数据协议 JSON Schema（Draft 2020-12）。 |
+| 09 | [schemas/template-protocol.v1.schema.json](./schemas/template-protocol.v1.schema.json) | 自定义模板协议 JSON Schema（Draft 2020-12）。 |
 
 ---
 
@@ -57,6 +61,10 @@ pnpm install
 
 # 安装 Playwright Chromium（用于后端高保真 PDF 导出）
 pnpm --filter @personal-resume/server exec playwright install chromium
+
+# 构建并启动本地工作台（http://localhost:5173/）
+pnpm build
+pnpm start
 
 # 并行启动前后端开发服务
 pnpm dev
