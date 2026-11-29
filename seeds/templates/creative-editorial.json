@@ -1,0 +1,181 @@
+{
+  "protocolVersion": "1.0",
+  "id": "creative-editorial",
+  "mode": "declarative",
+  "meta": {
+    "nameZh": "现代杂志左标排版",
+    "nameEn": "Creative Editorial",
+    "descriptionZh": "汲取瑞士平面排版与独立设计作品集美学——极简留白、暖灰与高级赤陶红/玫瑰红点缀；采用独特的 editorial-split 左窄标右宽文网格（左列 22% 放置精致的区块标题，右列 78% 排布完整叙事内容），极具高级审美辨识度。",
+    "descriptionEn": "A warm editorial grid with left-aligned section titles.",
+    "author": "Personal Resume Official",
+    "version": "1.0.0",
+    "supportedLocales": ["zh-CN", "en-US"],
+    "recommendedTags": [
+      "role:design",
+      "role:frontend",
+      "role:operations",
+      "style:creative",
+      "style:minimal"
+    ],
+    "capabilities": {
+      "supportsAvatar": true,
+      "supportsTwoColumn": true,
+      "atsFriendly": false,
+      "supportsCustomSections": true
+    }
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "marginMm": {
+      "top": 14,
+      "right": 15,
+      "bottom": 14,
+      "left": 15
+    },
+    "backgroundColor": "#FFFDFB",
+    "pagination": {
+      "avoidBreakInsideItems": true,
+      "keepHeadingWithNext": true,
+      "showPageNumbers": false,
+      "pageNumberPosition": "bottom-right",
+      "pageNumberFormat": "{page} / {total}"
+    }
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#BE123C",
+      "secondary": "#FB7185",
+      "accent": "#FFF1F2",
+      "textPrimary": "#18181B",
+      "textSecondary": "#3F3F46",
+      "textMuted": "#71717A",
+      "border": "#E4E4E7",
+      "surface": "#F9FAFB",
+      "sidebarBg": "#F9FAFB",
+      "sidebarText": "#111827",
+      "sidebarMuted": "#6B7280",
+      "badgeBg": "#FFF1F2",
+      "badgeText": "#9F1239"
+    },
+    "typography": {
+      "fontFamilyHeading": "\"Inter\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+      "fontFamilyBody": "\"Inter\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+      "fontFamilyMono": "\"JetBrains Mono\", monospace",
+      "nameSizePt": 20,
+      "headlineSizePt": 10.8,
+      "sectionTitleSizePt": 11.2,
+      "itemTitleSizePt": 10,
+      "bodySizePt": 9.3,
+      "metaSizePt": 8.5,
+      "lineHeight": 1.5,
+      "headingWeight": 700,
+      "letterSpacingHeading": "0.08em"
+    },
+    "spacing": {
+      "sectionGapPx": 15,
+      "itemGapPx": 10,
+      "paragraphGapPx": 4,
+      "bulletGapPx": 3,
+      "columnGapPx": 18,
+      "containerPaddingPx": 0
+    },
+    "shape": {
+      "borderRadiusPx": 4,
+      "avatarRadius": "circle",
+      "avatarSizePx": 68,
+      "dividerStyle": "solid",
+      "dividerWidthPx": 1
+    }
+  },
+  "declarative": {
+    "layout": {
+      "type": "editorial-split",
+      "sidebarWidthPercent": 22,
+      "sidebarFullHeight": false,
+      "headerPlacement": "top",
+      "sidebarSections": [],
+      "mainSections": [
+        "summary",
+        "work",
+        "projects",
+        "skills",
+        "education",
+        "certifications",
+        "awards",
+        "languages",
+        "publications"
+      ],
+      "unassignedSectionTarget": "main"
+    },
+    "header": {
+      "variant": "left-right-split",
+      "showAvatar": true,
+      "avatarPosition": "right",
+      "showHeadline": true,
+      "showBirthDate": true,
+      "showJobStatus": true,
+      "showExpectedSalary": false,
+      "showIcons": true,
+      "contactLayout": "inline-wrap",
+      "contactSeparator": "|",
+      "backgroundStyle": "none",
+      "bottomBorder": true,
+      "paddingPx": {
+        "top": 0,
+        "right": 0,
+        "bottom": 12,
+        "left": 0
+      }
+    },
+    "sectionHeading": {
+      "variant": "clean",
+      "uppercase": true,
+      "showIcon": false,
+      "accentWidthPx": 3,
+      "paddingBottomPx": 3,
+      "marginBottomPx": 8
+    },
+    "sections": {
+      "dateFormat": "YYYY.MM",
+      "bulletStyle": "dash",
+      "work": {
+        "variant": "classic-two-line",
+        "datePosition": "right",
+        "showLocation": true,
+        "showDepartment": true,
+        "showTags": true,
+        "tagStyle": "mono-chip",
+        "boldPrimaryField": "company"
+      },
+      "projects": {
+        "variant": "card",
+        "datePosition": "right",
+        "showRole": true,
+        "showUrl": true,
+        "showTechStack": true,
+        "tagStyle": "mono-chip"
+      },
+      "education": {
+        "variant": "compact-inline",
+        "datePosition": "right",
+        "showGpa": true,
+        "showCourses": true
+      },
+      "skills": {
+        "variant": "tag-pills",
+        "columns": 1,
+        "showProficiency": false
+      },
+      "summary": {
+        "variant": "left-quote",
+        "showHighlights": true
+      },
+      "genericCustom": {
+        "timelineVariant": "classic-two-line",
+        "listVariant": "key-value-inline",
+        "tagsVariant": "tag-pills"
+      }
+    }
+  }
+}

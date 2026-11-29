@@ -6,29 +6,29 @@
 
 ## 一、测试用例总览矩阵
 
-| TC-ID | 优先级 | 层级 | 用例标题 | 目标自动化文件 |
-| :--- | :---: | :---: | :--- | :--- |
-| `TC-SEC-UNIT-001` | P0 | UNIT | 非法 `X-User-Id`（路径穿越 `../`、保留字 `system`）被严格拦截 | `apps/server/tests/unit/paths-security.unit.test.ts` |
-| `TC-SEC-UNIT-002` | P0 | UNIT | 模板 `customCss` 含 `@import` / `expression()` / 外网 `url(http://)` 校验失败 | `packages/protocol/tests/security-validator.unit.test.ts` |
-| `TC-SEC-UNIT-003` | P0 | UNIT | `custom-html` 模板注入 `<script>` / `onerror=` / `javascript:` 被 DOMPurify 彻底清除 | `packages/renderer/tests/sanitizer-xss.unit.test.ts` |
-| `TC-TPL-UNIT-001` | P0 | UNIT | `declarative` 与 `custom-html` 双模式合法模板通过 Zod 协议校验，缺必填项精准报错 | `packages/protocol/tests/template-schema.unit.test.ts` |
-| `TC-TPL-UNIT-002` | P0 | UNIT | 声明式渲染器支持 5 种布局骨架与 4 种自定义模块（`timeline/list/tags/richtext`）无报错输出 | `packages/renderer/tests/declarative-renderer.unit.test.ts` |
-| `TC-TPL-UNIT-003` | P1 | UNIT | 空数组或 `visible: false` 的区块在双模式渲染中均自动隐藏，不渲染孤立标题 | `packages/renderer/tests/declarative-renderer.unit.test.ts` |
-| `TC-TPL-UNIT-004` | P1 | UNIT | `custom-html` 内置全部 Handlebars Helpers（`formatDate`/`dateRange`/`md`/`join`/`visibleItems`）正常生效 | `packages/renderer/tests/custom-html-renderer.unit.test.ts` |
-| `TC-USR-INT-001` | P0 | INT | 用户 A 与用户 B 物理分库隔离：基础信息、自定义模板、简历与版本互不可见 | `apps/server/tests/integration/user-isolation.integration.test.ts` |
-| `TC-USR-INT-002` | P0 | INT | 用户 A 无法读取用户 B 的上传头像路径（跨用户访问 `/assets/:userId/:assetId` 受控隔离） | `apps/server/tests/integration/user-isolation.integration.test.ts` |
-| `TC-TPL-INT-001` | P0 | INT | 编辑预置模板触发 Copy-on-Write 写入当前用户库，原 `system.db` 与其他用户不受影响 | `apps/server/tests/integration/template-cow.integration.test.ts` |
-| `TC-TPL-INT-002` | P0 | INT | 重置已覆写的预置模板后，删除用户覆写行并立即还原为系统预置原版 | `apps/server/tests/integration/template-cow.integration.test.ts` |
-| `TC-TPL-INT-003` | P0 | INT | 尝试 `DELETE` 系统预置模板或系统预置标签返回 `403 SYSTEM_RESOURCE_READONLY` | `apps/server/tests/integration/template-cow.integration.test.ts` |
-| `TC-TAG-INT-001` | P1 | INT | 模板广场多标签筛选支持 `match=any`（并集）与 `match=all`（交集），兼容用户自定义标签 | `apps/server/tests/integration/template-cow.integration.test.ts` |
-| `TC-PRF-INT-001` | P1 | INT | 基础信息留档、历史留档备份、JSON 导入与指定留档恢复全链路一致 | `apps/server/tests/integration/user-isolation.integration.test.ts` |
-| `TC-RSM-INT-001` | P0 | INT | 从基础信息派生简历草稿并局部改写/隐藏经历，原 `master_profiles` 保持零污染 | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
-| `TC-VER-INT-001` | P0 | INT | 不可变版本快照：发布 `v1` 后修改基础信息与模板，`v1` 快照详情与导出内容完全不变 | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
-| `TC-VER-INT-002` | P1 | INT | 双版本 Diff 接口准确识别文案变更、模块增删与模板变更，且支持从 `v1` 回滚或派生新草稿 | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
-| `TC-EXP-INT-001` | P0 | INT | Playwright 导出高保真 PDF 返回合法 `%PDF-` 二进制流，含内联头像且正文文本可被提取（ATS 友好） | `apps/server/tests/integration/pdf-export.integration.test.ts` |
-| `TC-SEC-INT-001` | P0 | INT | 种子启动初始化幂等执行：重复启动两次不产生重复记录，且 `seeds/` 全部 6 套模板校验通过 | `apps/server/tests/integration/seed-init.integration.test.ts` |
-| `TC-E2E-001` | P0 | E2E | 端到端完整求职旅程：建用户 → 填基础信息 → 选标签筛模板 → 微调预览 → 发布 v1/v2 → Diff → 导出 PDF | `tests/e2e/full-journey.e2e.spec.ts` |
-| `TC-E2E-002` | P0 | E2E | 端到端多用户切换隔离：顶栏从用户 A 切换至用户 B，界面缓存清空且不泄露用户 A 任何数据 | `tests/e2e/user-isolation.e2e.spec.ts` |
+| TC-ID             | 优先级 | 层级 | 用例标题                                                                                                 | 目标自动化文件                                                       |
+| :---------------- | :----: | :--: | :------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
+| `TC-SEC-UNIT-001` |   P0   | UNIT | 非法 `X-User-Id`（路径穿越 `../`、保留字 `system`）被严格拦截                                            | `apps/server/tests/unit/paths-security.unit.test.ts`                 |
+| `TC-SEC-UNIT-002` |   P0   | UNIT | 模板 `customCss` 含 `@import` / `expression()` / 外网 `url(http://)` 校验失败                            | `packages/protocol/tests/security-validator.unit.test.ts`            |
+| `TC-SEC-UNIT-003` |   P0   | UNIT | `custom-html` 模板注入 `<script>` / `onerror=` / `javascript:` 被 DOMPurify 彻底清除                     | `packages/renderer/tests/sanitizer-xss.unit.test.ts`                 |
+| `TC-TPL-UNIT-001` |   P0   | UNIT | `declarative` 与 `custom-html` 双模式合法模板通过 Zod 协议校验，缺必填项精准报错                         | `packages/protocol/tests/template-schema.unit.test.ts`               |
+| `TC-TPL-UNIT-002` |   P0   | UNIT | 声明式渲染器支持 5 种布局骨架与 4 种自定义模块（`timeline/list/tags/richtext`）无报错输出                | `packages/renderer/tests/declarative-renderer.unit.test.ts`          |
+| `TC-TPL-UNIT-003` |   P1   | UNIT | 空数组或 `visible: false` 的区块在双模式渲染中均自动隐藏，不渲染孤立标题                                 | `packages/renderer/tests/declarative-renderer.unit.test.ts`          |
+| `TC-TPL-UNIT-004` |   P1   | UNIT | `custom-html` 内置全部 Handlebars Helpers（`formatDate`/`dateRange`/`md`/`join`/`visibleItems`）正常生效 | `packages/renderer/tests/custom-html-renderer.unit.test.ts`          |
+| `TC-USR-INT-001`  |   P0   | INT  | 用户 A 与用户 B 物理分库隔离：基础信息、自定义模板、简历与版本互不可见                                   | `apps/server/tests/integration/user-isolation.integration.test.ts`   |
+| `TC-USR-INT-002`  |   P0   | INT  | 用户 A 无法读取用户 B 的上传头像路径（跨用户访问 `/assets/:userId/:assetId` 受控隔离）                   | `apps/server/tests/integration/user-isolation.integration.test.ts`   |
+| `TC-TPL-INT-001`  |   P0   | INT  | 编辑预置模板触发 Copy-on-Write 写入当前用户库，原 `system.db` 与其他用户不受影响                         | `apps/server/tests/integration/template-cow.integration.test.ts`     |
+| `TC-TPL-INT-002`  |   P0   | INT  | 重置已覆写的预置模板后，删除用户覆写行并立即还原为系统预置原版                                           | `apps/server/tests/integration/template-cow.integration.test.ts`     |
+| `TC-TPL-INT-003`  |   P0   | INT  | 尝试 `DELETE` 系统预置模板或系统预置标签返回 `403 SYSTEM_RESOURCE_READONLY`                              | `apps/server/tests/integration/template-cow.integration.test.ts`     |
+| `TC-TAG-INT-001`  |   P1   | INT  | 模板广场多标签筛选支持 `match=any`（并集）与 `match=all`（交集），兼容用户自定义标签                     | `apps/server/tests/integration/template-cow.integration.test.ts`     |
+| `TC-PRF-INT-001`  |   P1   | INT  | 基础信息留档、历史留档备份、JSON 导入与指定留档恢复全链路一致                                            | `apps/server/tests/integration/user-isolation.integration.test.ts`   |
+| `TC-RSM-INT-001`  |   P0   | INT  | 从基础信息派生简历草稿并局部改写/隐藏经历，原 `master_profiles` 保持零污染                               | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
+| `TC-VER-INT-001`  |   P0   | INT  | 不可变版本快照：发布 `v1` 后修改基础信息与模板，`v1` 快照详情与导出内容完全不变                          | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
+| `TC-VER-INT-002`  |   P1   | INT  | 双版本 Diff 接口准确识别文案变更、模块增删与模板变更，且支持从 `v1` 回滚或派生新草稿                     | `apps/server/tests/integration/version-snapshot.integration.test.ts` |
+| `TC-EXP-INT-001`  |   P0   | INT  | Playwright 导出高保真 PDF 返回合法 `%PDF-` 二进制流，含内联头像且正文文本可被提取（ATS 友好）            | `apps/server/tests/integration/pdf-export.integration.test.ts`       |
+| `TC-SEC-INT-001`  |   P0   | INT  | 种子启动初始化幂等执行：重复启动两次不产生重复记录，且 `seeds/` 全部 6 套模板校验通过                    | `apps/server/tests/integration/seed-init.integration.test.ts`        |
+| `TC-E2E-001`      |   P0   | E2E  | 端到端完整求职旅程：建用户 → 填基础信息 → 选标签筛模板 → 微调预览 → 发布 v1/v2 → Diff → 导出 PDF         | `tests/e2e/full-journey.e2e.spec.ts`                                 |
+| `TC-E2E-002`      |   P0   | E2E  | 端到端多用户切换隔离：顶栏从用户 A 切换至用户 B，界面缓存清空且不泄露用户 A 任何数据                     | `tests/e2e/user-isolation.e2e.spec.ts`                               |
 
 ---
 

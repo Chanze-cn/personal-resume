@@ -12,3 +12,5 @@
 
 - 测试分层策略、用例编写格式、覆盖率与隔离铁律：[../docs/05-testing-standard-and-case-spec.md](../docs/05-testing-standard-and-case-spec.md)
 - 代码规范与提交前门禁：[../docs/06-engineering-standards.md](../docs/06-engineering-standards.md)
+
+运行 `pnpm test:e2e` 会先构建应用，再用临时 SQLite 目录与自动分配的本地端口启动服务。首次运行前执行 `pnpm exec playwright install chromium`。

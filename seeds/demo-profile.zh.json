@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "zh-CN",
+  "sectionOrder": [
+    "education",
+    "summary",
+    "work",
+    "projects",
+    "skills",
+    "custom:oss",
+    "certifications",
+    "awards",
+    "languages",
+    "publications"
+  ],
+  "sectionMeta": {
+    "summary": {
+      "visible": true
+    },
+    "work": {
+      "visible": true
+    },
+    "projects": {
+      "visible": true
+    },
+    "skills": {
+      "visible": true
+    },
+    "education": {
+      "visible": true
+    },
+    "certifications": {
+      "visible": true
+    },
+    "awards": {
+      "visible": true
+    },
+    "languages": {
+      "visible": true
+    },
+    "publications": {
+      "visible": true
+    }
+  },
+  "basics": {
+    "name": "林知远",
+    "headline": "高级全栈与架构工程师",
+    "email": "linzhiyuan@example.com",
+    "phone": "138-0000-8888",
+    "location": "上海 · 期望 Base 上海/杭州",
+    "yearsOfExperience": "6年经验",
+    "jobStatus": "在职-看机会",
+    "links": [
+      {
+        "id": "lnk-1",
+        "platform": "github",
+        "label": "github.com/linzhiyuan",
+        "url": "https://github.com/linzhiyuan",
+        "visible": true
+      }
+    ],
+    "customFields": [
+      {
+        "id": "cf-1",
+        "label": "英语能力",
+        "value": "CET-6 / 技术文档无障碍读写",
+        "visible": true
+      }
+    ]
+  },
+  "summary": {
+    "content": "6 年大型 Web 平台与高并发服务研发经验，主导过 **日均千万级请求** 的核心交易网关重构，擅长 TypeScript / Go 全栈架构与工程效能建设。",
+    "highlights": ["高并发架构", "TypeScript / Go", "工程效能"]
+  },
+  "work": [
+    {
+      "id": "work-1",
+      "visible": true,
+      "company": "星云数科科技有限公司",
+      "position": "高级研发工程师（核心平台组）",
+      "location": "上海",
+      "startDate": "2022-06",
+      "isCurrent": true,
+      "summary": "负责企业级低代码渲染引擎与后端多租户 API 网关架构演进。",
+      "highlights": [
+        "主导渲染内核从客户端迁移至同构 SSR，首屏 LCP 由 **2.8s 降至 0.9s**，PDF 导出失真率降至 0。",
+        "重构多租户数据隔离层与连接池治理，峰值 QPS 提升 **3.2 倍**，单机内存占用降低 42%。"
+      ],
+      "tags": ["TypeScript", "Node.js", "React", "PostgreSQL", "Playwright"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "visible": true,
+      "name": "多租户可视化文档与排版平台",
+      "role": "核心负责人",
+      "startDate": "2023-04",
+      "endDate": "2024-08",
+      "highlights": [
+        "设计声明式 JSON 模板协议与安全沙箱渲染器，支撑业务方零发版上线 **30+ 套** 定制文档模板。"
+      ],
+      "techStack": ["React", "Fastify", "Zod", "Handlebars"]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "visible": true,
+      "institution": "华东理工大学",
+      "degree": "本科",
+      "major": "软件工程",
+      "startDate": "2016-09",
+      "endDate": "2020-06",
+      "gpa": "3.78 / 4.0",
+      "courses": ["数据结构", "计算机网络"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk-1",
+      "visible": true,
+      "category": "核心开发语言",
+      "items": [
+        {
+          "name": "TypeScript",
+          "level": "expert",
+          "score": 95
+        },
+        {
+          "name": "Go",
+          "level": "proficient",
+          "score": 82
+        },
+        {
+          "name": "SQL / SQLite",
+          "level": "proficient",
+          "score": 85
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "certifications-1",
+      "visible": true,
+      "name": "云计算架构专业认证",
+      "issuer": "技术学院",
+      "date": "2024-07"
+    }
+  ],
+  "awards": [
+    {
+      "id": "awards-1",
+      "visible": true,
+      "title": "年度工程改进奖",
+      "issuer": "星云数科",
+      "date": "2024"
+    }
+  ],
+  "languages": [
+    {
+      "id": "languages-1",
+      "visible": true,
+      "language": "英语",
+      "fluency": "专业工作水平",
+      "certification": "CET-6"
+    }
+  ],
+  "publications": [
+    {
+      "id": "publications-1",
+      "visible": true,
+      "title": "面向多租户的文档渲染架构",
+      "publisher": "工程技术研讨会",
+      "date": "2024"
+    }
+  ],
+  "customSections": [
+    {
+      "id": "oss",
+      "title": "开源贡献",
+      "visible": true,
+      "type": "list",
+      "listItems": [
+        {
+          "id": "oss-1",
+          "visible": true,
+          "label": "Fastify / Zod 生态插件维护者",
+          "value": "累计合并 **18 个 PR**，维护轻量级 Schema 校验工具，GitHub 获星 1.4k+。",
+          "date": "2023 – 至今",
+          "url": "https://github.com/linzhiyuan"
+        }
+      ]
+    }
+  ]
+}

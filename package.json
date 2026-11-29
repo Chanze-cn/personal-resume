@@ -8,12 +8,23 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @personal-resume/server --filter @personal-resume/web dev",
-    "dev:server": "pnpm --filter @personal-resume/server dev",
-    "dev:web": "pnpm --filter @personal-resume/web dev",
+    "dev": "pnpm build:shared && pnpm --parallel --filter @personal-resume/server --filter @personal-resume/web dev",
+    "dev:server": "pnpm build:shared && pnpm --filter @personal-resume/server dev",
+    "dev:web": "pnpm build:shared && pnpm --filter @personal-resume/web dev",
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "clean": "pnpm -r clean"
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "test": "pnpm build:shared && pnpm -r test",
+    "test:unit": "pnpm build:shared && pnpm --filter @personal-resume/protocol --filter @personal-resume/renderer test",
+    "test:integration": "pnpm build:shared && pnpm --filter @personal-resume/server test",
+    "test:e2e": "pnpm build && playwright test tests/e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "pnpm -r clean",
+    "start": "node apps/server/dist/index.js --web",
+    "build:shared": "pnpm --filter @personal-resume/renderer... build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "prettier": "^3.4.2"
   }
 }

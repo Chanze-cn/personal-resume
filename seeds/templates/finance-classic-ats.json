@@ -1,0 +1,183 @@
+{
+  "protocolVersion": "1.0",
+  "id": "finance-classic-ats",
+  "mode": "declarative",
+  "meta": {
+    "nameZh": "华尔街经典黑白衬线",
+    "nameEn": "Finance Classic ATS",
+    "descriptionZh": "对标国际投行（WSO / Harvard Resume）与外企 ATS 黄金标准——纯黑白克制配色、优雅衬线体（Georgia / 思源宋体混排）、零头像干扰、居中大名头 + 大写宽字距通栏分隔线，在任何海外招聘系统（Workday / Greenhouse / Lever）中解析准确率 100%。",
+    "descriptionEn": "A classic black-and-white serif layout.",
+    "author": "Personal Resume Official",
+    "version": "1.0.0",
+    "supportedLocales": ["zh-CN", "en-US"],
+    "recommendedTags": [
+      "role:finance",
+      "role:management",
+      "role:product",
+      "role:backend",
+      "style:ats-friendly",
+      "style:business",
+      "stage:overseas"
+    ],
+    "capabilities": {
+      "supportsAvatar": false,
+      "supportsTwoColumn": false,
+      "atsFriendly": true,
+      "supportsCustomSections": true
+    }
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "marginMm": {
+      "top": 12,
+      "right": 14,
+      "bottom": 12,
+      "left": 14
+    },
+    "backgroundColor": "#FFFFFF",
+    "pagination": {
+      "avoidBreakInsideItems": true,
+      "keepHeadingWithNext": true,
+      "showPageNumbers": false,
+      "pageNumberPosition": "bottom-right",
+      "pageNumberFormat": "{page} / {total}"
+    }
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#111111",
+      "secondary": "#333333",
+      "accent": "#F5F5F5",
+      "textPrimary": "#111111",
+      "textSecondary": "#222222",
+      "textMuted": "#555555",
+      "border": "#111111",
+      "surface": "#F9FAFB",
+      "sidebarBg": "#F9FAFB",
+      "sidebarText": "#111827",
+      "sidebarMuted": "#6B7280",
+      "badgeBg": "#F3F4F6",
+      "badgeText": "#111111"
+    },
+    "typography": {
+      "fontFamilyHeading": "\"Georgia\", \"Songti SC\", \"Noto Serif SC\", serif",
+      "fontFamilyBody": "\"Georgia\", \"PingFang SC\", \"Noto Serif SC\", serif",
+      "fontFamilyMono": "\"JetBrains Mono\", monospace",
+      "nameSizePt": 20,
+      "headlineSizePt": 10.8,
+      "sectionTitleSizePt": 11.2,
+      "itemTitleSizePt": 10,
+      "bodySizePt": 9.3,
+      "metaSizePt": 8.5,
+      "lineHeight": 1.4,
+      "headingWeight": 700,
+      "letterSpacingHeading": "0.06em"
+    },
+    "spacing": {
+      "sectionGapPx": 10,
+      "itemGapPx": 10,
+      "paragraphGapPx": 4,
+      "bulletGapPx": 3,
+      "columnGapPx": 18,
+      "containerPaddingPx": 0
+    },
+    "shape": {
+      "borderRadiusPx": 4,
+      "avatarRadius": "rounded",
+      "avatarSizePx": 68,
+      "dividerStyle": "solid",
+      "dividerWidthPx": 1
+    }
+  },
+  "declarative": {
+    "layout": {
+      "type": "single-column",
+      "sidebarWidthPercent": 30,
+      "sidebarFullHeight": false,
+      "headerPlacement": "top",
+      "sidebarSections": [],
+      "mainSections": [
+        "summary",
+        "work",
+        "projects",
+        "skills",
+        "education",
+        "certifications",
+        "awards",
+        "languages",
+        "publications"
+      ],
+      "unassignedSectionTarget": "main"
+    },
+    "header": {
+      "variant": "centered",
+      "showAvatar": false,
+      "avatarPosition": "right",
+      "showHeadline": true,
+      "showBirthDate": false,
+      "showJobStatus": false,
+      "showExpectedSalary": false,
+      "showIcons": false,
+      "contactLayout": "inline-wrap",
+      "contactSeparator": "•",
+      "backgroundStyle": "none",
+      "bottomBorder": false,
+      "paddingPx": {
+        "top": 0,
+        "right": 0,
+        "bottom": 12,
+        "left": 0
+      }
+    },
+    "sectionHeading": {
+      "variant": "uppercase-divider",
+      "uppercase": true,
+      "showIcon": false,
+      "accentWidthPx": 3,
+      "paddingBottomPx": 3,
+      "marginBottomPx": 5
+    },
+    "sections": {
+      "dateFormat": "MMM YYYY",
+      "bulletStyle": "disc",
+      "work": {
+        "variant": "classic-two-line",
+        "datePosition": "right",
+        "showLocation": true,
+        "showDepartment": true,
+        "showTags": false,
+        "tagStyle": "mono-chip",
+        "boldPrimaryField": "company"
+      },
+      "projects": {
+        "variant": "classic-two-line",
+        "datePosition": "right",
+        "showRole": true,
+        "showUrl": true,
+        "showTechStack": true,
+        "tagStyle": "mono-chip"
+      },
+      "education": {
+        "variant": "classic-two-line",
+        "datePosition": "right",
+        "showGpa": true,
+        "showCourses": true
+      },
+      "skills": {
+        "variant": "grouped-list",
+        "columns": 1,
+        "showProficiency": false
+      },
+      "summary": {
+        "variant": "plain",
+        "showHighlights": false
+      },
+      "genericCustom": {
+        "timelineVariant": "classic-two-line",
+        "listVariant": "key-value-inline",
+        "tagsVariant": "tag-pills"
+      }
+    }
+  }
+}

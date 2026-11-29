@@ -1,0 +1,6 @@
+@import './styles/foundation.css';
+@import './styles/workspace.css';
+@import './styles/editor.css';
+@import './styles/collections.css';
+
+@tailwind utilities;

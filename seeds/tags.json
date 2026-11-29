@@ -1,0 +1,128 @@
+[
+  {
+    "id": "role:backend",
+    "category": "role",
+    "nameZh": "后端 / 架构研发",
+    "nameEn": "Backend & Systems",
+    "color": "#2563EB"
+  },
+  {
+    "id": "role:frontend",
+    "category": "role",
+    "nameZh": "前端 / 客户端研发",
+    "nameEn": "Frontend & Mobile",
+    "color": "#0EA5E9"
+  },
+  {
+    "id": "role:fullstack",
+    "category": "role",
+    "nameZh": "全栈工程师",
+    "nameEn": "Full-Stack",
+    "color": "#4F46E5"
+  },
+  {
+    "id": "role:ai-data",
+    "category": "role",
+    "nameZh": "算法 / AI / 数据",
+    "nameEn": "AI, ML & Data",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "role:product",
+    "category": "role",
+    "nameZh": "产品 / 项目经理",
+    "nameEn": "Product & PM",
+    "color": "#0D9488"
+  },
+  {
+    "id": "role:operations",
+    "category": "role",
+    "nameZh": "运营 / 市场增长",
+    "nameEn": "Operations & Growth",
+    "color": "#EA580C"
+  },
+  {
+    "id": "role:design",
+    "category": "role",
+    "nameZh": "UI/UX / 视觉设计",
+    "nameEn": "Design & Creative",
+    "color": "#DB2777"
+  },
+  {
+    "id": "role:finance",
+    "category": "role",
+    "nameZh": "金融 / 咨询 / 法务",
+    "nameEn": "Finance & Consulting",
+    "color": "#334155"
+  },
+  {
+    "id": "role:management",
+    "category": "role",
+    "nameZh": "技术管理 / 高管",
+    "nameEn": "Leadership & Exec",
+    "color": "#1E293B"
+  },
+  {
+    "id": "role:academic",
+    "category": "role",
+    "nameZh": "科研 / 学术申请",
+    "nameEn": "Research & Academic",
+    "color": "#15803D"
+  },
+  {
+    "id": "style:minimal",
+    "category": "style",
+    "nameZh": "极简清朗",
+    "nameEn": "Minimalist",
+    "color": "#475569"
+  },
+  {
+    "id": "style:ats-friendly",
+    "category": "style",
+    "nameZh": "ATS 机筛友好",
+    "nameEn": "ATS-Friendly",
+    "color": "#059669"
+  },
+  {
+    "id": "style:two-column",
+    "category": "style",
+    "nameZh": "现代双栏",
+    "nameEn": "Two-Column",
+    "color": "#2563EB"
+  },
+  {
+    "id": "style:business",
+    "category": "style",
+    "nameZh": "商务沉稳",
+    "nameEn": "Executive & Formal",
+    "color": "#1E3A8A"
+  },
+  {
+    "id": "style:creative",
+    "category": "style",
+    "nameZh": "创意杂志风",
+    "nameEn": "Editorial & Creative",
+    "color": "#BE185D"
+  },
+  {
+    "id": "stage:campus",
+    "category": "stage",
+    "nameZh": "校招 / 应届 / 实习",
+    "nameEn": "Campus & Intern",
+    "color": "#16A34A"
+  },
+  {
+    "id": "stage:experienced",
+    "category": "stage",
+    "nameZh": "社招资深专家",
+    "nameEn": "Experienced",
+    "color": "#0284C7"
+  },
+  {
+    "id": "stage:overseas",
+    "category": "stage",
+    "nameZh": "海外 / 外企投递",
+    "nameEn": "Global & Overseas",
+    "color": "#6366F1"
+  }
+]
