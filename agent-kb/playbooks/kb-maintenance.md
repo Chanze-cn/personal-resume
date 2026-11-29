@@ -20,6 +20,7 @@
 | 新增/删除预置模板、系统标签或示例档案                              | `agent-kb/domains/seeds-and-presets.md`                                                                                                     |
 | 改动 TS/Prettier/环境变量/Git 忽略边界或工作流规范                 | `agent-kb/playbooks/development-standards.md` / `agent-kb/playbooks/git-workflow.md` + `docs/06-engineering-standards.md`                   |
 | 改动根目录脚本、测试命令或测试目录结构                             | `AGENTS.md` + `agent-kb/playbooks/verification-and-testing.md` + `agent-kb/index.json` + `README.md`                                        |
+| 新增或完成 `docs/specs/` 中的需求规格书或架构 RFC                  | 更新 `docs/specs/README.md` 索引与对应规格书 `Status`（实施完毕同步相关 `agent-kb/domains/*.md`）                                           |
 | 消除了 `01-codebase-map.md §3` 中的某项 Spec-vs-Code 差异          | 及时从差异表中移除或更新状态                                                                                                                |
 
 ---
