@@ -120,7 +120,15 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "visible", "company", "position", "startDate", "isCurrent", "highlights"],
+        "required": [
+          "id",
+          "visible",
+          "company",
+          "position",
+          "startDate",
+          "isCurrent",
+          "highlights"
+        ],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "visible": { "type": "boolean" },

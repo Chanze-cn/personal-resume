@@ -326,7 +326,14 @@
         "sectionHeading": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["variant", "uppercase", "showIcon", "accentWidthPx", "paddingBottomPx", "marginBottomPx"],
+          "required": [
+            "variant",
+            "uppercase",
+            "showIcon",
+            "accentWidthPx",
+            "paddingBottomPx",
+            "marginBottomPx"
+          ],
           "properties": {
             "variant": {
               "type": "string",
@@ -349,7 +356,16 @@
         "sections": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["dateFormat", "bulletStyle", "work", "projects", "education", "skills", "summary", "genericCustom"],
+          "required": [
+            "dateFormat",
+            "bulletStyle",
+            "work",
+            "projects",
+            "education",
+            "skills",
+            "summary",
+            "genericCustom"
+          ],
           "properties": {
             "dateFormat": {
               "type": "string",
@@ -362,7 +378,15 @@
             "work": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["variant", "datePosition", "showLocation", "showDepartment", "showTags", "tagStyle", "boldPrimaryField"],
+              "required": [
+                "variant",
+                "datePosition",
+                "showLocation",
+                "showDepartment",
+                "showTags",
+                "tagStyle",
+                "boldPrimaryField"
+              ],
               "properties": {
                 "variant": { "$ref": "#/$defs/entryVariant" },
                 "datePosition": { "type": "string", "enum": ["right", "below", "left-col"] },
@@ -376,7 +400,14 @@
             "projects": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["variant", "datePosition", "showRole", "showUrl", "showTechStack", "tagStyle"],
+              "required": [
+                "variant",
+                "datePosition",
+                "showRole",
+                "showUrl",
+                "showTechStack",
+                "tagStyle"
+              ],
               "properties": {
                 "variant": { "$ref": "#/$defs/entryVariant" },
                 "datePosition": { "type": "string", "enum": ["right", "below", "left-col"] },
@@ -425,7 +456,10 @@
               "required": ["timelineVariant", "listVariant", "tagsVariant"],
               "properties": {
                 "timelineVariant": { "$ref": "#/$defs/entryVariant" },
-                "listVariant": { "type": "string", "enum": ["key-value-inline", "two-column-row", "bullet-list"] },
+                "listVariant": {
+                  "type": "string",
+                  "enum": ["key-value-inline", "two-column-row", "bullet-list"]
+                },
                 "tagsVariant": { "type": "string", "enum": ["tag-pills", "grouped-list"] }
               }
             }

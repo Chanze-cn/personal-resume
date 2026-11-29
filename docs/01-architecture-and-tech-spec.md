@@ -66,24 +66,25 @@ flowchart TB
 
 ### 2.1 技术栈清单
 
-| 层级 | 技术选型 | 版本要求 | 选型理由 |
-| :--- | :--- | :--- | :--- |
-| **包管理 & 构建** | `pnpm` (Workspace) + `TypeScript` | pnpm 9.x, Node.js >= 20 LTS, TS 5.6+ | 原生 Monorepo 依赖共享，严格类型检查 |
-| **共享协议包** | `zod` + `zod-to-json-schema` | Zod 3.23+ | 运行时校验与编译期类型推导合一，可校验用户导入模板/简历 |
-| **同构渲染引擎** | `handlebars` + `marked` + `isomorphic-dompurify` | 最新稳定版 | 支持声明式 DSL 转 HTML 与受限 Handlebars 模板编译，前后端共用且防 XSS |
-| **前端框架** | `React` + `Vite` + `React Router` | React 18.3+, Vite 6.x, Router v6/v7 | 极速 HMR，生态稳定，最适合可视化表单与实时预览 |
-| **前端样式与组件** | `Tailwind CSS` + `lucide-react` + `@dnd-kit/core` + `@dnd-kit/sortable` | Tailwind 3.4+/4.x | 现代高颜值工作台 UI，支持经历条目与模块拖拽排序 |
-| **前端表单与状态** | `react-hook-form` + `@hookform/resolvers` + `zustand` + `@tanstack/react-query` | 最新稳定版 | 复杂动态表单高性能编辑，清晰区分服务端缓存与本地编辑器状态 |
-| **前端代码编辑器** | `@monaco-editor/react` 或 `@uiw/react-codemirror`（推荐 CodeMirror 6） | CodeMirror 6 | 模板定制器内编辑 JSON / Handlebars / CSS，包体积更轻、支持 JSON 语法提示 |
-| **国际化 (i18n)** | `i18next` + `react-i18next` | 最新稳定版 | 界面与简历默认文案一键中/英切换 |
-| **后端框架** | `Fastify` + `@fastify/cors` + `@fastify/multipart` + `@fastify/static` | Fastify 5.x | 高性能 TypeScript 后端框架，插件体系干净 |
-| **数据库引擎** | `better-sqlite3` | 11.x | 同步零开销嵌入式 SQLite，完美契合每用户独立 `.db` 文件动态打开与 LRU 连接缓存 |
-| **高保真 PDF 导出** | `playwright` (Chromium) | 最新稳定版 | 所见即所得支持 CSS Grid/Flex/CJK 字体/分页控制，生成文字可选中（ATS 友好）的 PDF |
-| **测试工具** | `vitest` + `supertest` (或 Fastify `inject`) | Vitest 2.x | 单元测试协议校验、CoW 合并、渲染输出与 API 隔离性 |
+| 层级                | 技术选型                                                                        | 版本要求                             | 选型理由                                                                         |
+| :------------------ | :------------------------------------------------------------------------------ | :----------------------------------- | :------------------------------------------------------------------------------- |
+| **包管理 & 构建**   | `pnpm` (Workspace) + `TypeScript`                                               | pnpm 9.x, Node.js >= 20 LTS, TS 5.6+ | 原生 Monorepo 依赖共享，严格类型检查                                             |
+| **共享协议包**      | `zod` + `zod-to-json-schema`                                                    | Zod 3.23+                            | 运行时校验与编译期类型推导合一，可校验用户导入模板/简历                          |
+| **同构渲染引擎**    | `handlebars` + `marked` + `isomorphic-dompurify`                                | 最新稳定版                           | 支持声明式 DSL 转 HTML 与受限 Handlebars 模板编译，前后端共用且防 XSS            |
+| **前端框架**        | `React` + `Vite` + `React Router`                                               | React 18.3+, Vite 6.x, Router v6/v7  | 极速 HMR，生态稳定，最适合可视化表单与实时预览                                   |
+| **前端样式与组件**  | `Tailwind CSS` + `lucide-react` + `@dnd-kit/core` + `@dnd-kit/sortable`         | Tailwind 3.4+/4.x                    | 现代高颜值工作台 UI，支持经历条目与模块拖拽排序                                  |
+| **前端表单与状态**  | `react-hook-form` + `@hookform/resolvers` + `zustand` + `@tanstack/react-query` | 最新稳定版                           | 复杂动态表单高性能编辑，清晰区分服务端缓存与本地编辑器状态                       |
+| **前端代码编辑器**  | `@monaco-editor/react` 或 `@uiw/react-codemirror`（推荐 CodeMirror 6）          | CodeMirror 6                         | 模板定制器内编辑 JSON / Handlebars / CSS，包体积更轻、支持 JSON 语法提示         |
+| **国际化 (i18n)**   | `i18next` + `react-i18next`                                                     | 最新稳定版                           | 界面与简历默认文案一键中/英切换                                                  |
+| **后端框架**        | `Fastify` + `@fastify/cors` + `@fastify/multipart` + `@fastify/static`          | Fastify 5.x                          | 高性能 TypeScript 后端框架，插件体系干净                                         |
+| **数据库引擎**      | `better-sqlite3`                                                                | 11.x                                 | 同步零开销嵌入式 SQLite，完美契合每用户独立 `.db` 文件动态打开与 LRU 连接缓存    |
+| **高保真 PDF 导出** | `playwright` (Chromium)                                                         | 最新稳定版                           | 所见即所得支持 CSS Grid/Flex/CJK 字体/分页控制，生成文字可选中（ATS 友好）的 PDF |
+| **测试工具**        | `vitest` + `supertest` (或 Fastify `inject`)                                    | Vitest 2.x                           | 单元测试协议校验、CoW 合并、渲染输出与 API 隔离性                                |
 
 ### 2.2 Monorepo 实际目录结构与 Workspace 包映射
 
 仓库使用 `pnpm-workspace.yaml` 管理 `packages/*` 与 `apps/*` 四个正式包：
+
 - `@personal-resume/protocol`（[packages/protocol](../packages/protocol/README.md)）
 - `@personal-resume/renderer`（[packages/renderer](../packages/renderer/README.md)）
 - `@personal-resume/server`（[apps/server](../apps/server/README.md)）
@@ -232,14 +233,14 @@ personal-resume/
 
 ### 3.1 Git 安全边界规则（强制要求）
 
-| 目录 / 文件 | 是否提交 Git | 可写权限 | 生命周期 |
-| :--- | :---: | :--- | :--- |
-| `seeds/**` | **✅ 提交** | 开发者维护，运行期严格只读 | 仓库自带，所有人拉取代码即具备全套预置模板与标签 |
-| `apps/server/src/db/migrations/**` | **✅ 提交** | 开发者维护，运行期只读 | 数据库元信息与表结构版本演进 |
-| `data/system/system.db` | **🚫 禁止** | 仅启动初始化脚本可写，API 阶段以 `readonly: true` 打开 | 服务启动时按 `seeds/manifest.json` 校验并幂等同步 |
-| `data/users/registry.db` | **🚫 禁止** | 后端用户管理服务读写 | 首次启动自动创建，记录本机有哪些隔离用户 |
-| `data/users/<user_id>/user.db` | **🚫 禁止** | 仅当请求 `X-User-Id == <user_id>` 时可读写 | 创建用户时初始化建表，完全物理隔离 |
-| `data/users/<user_id>/assets/*` | **🚫 禁止** | 仅属主用户可读写/访问 | 存储用户上传的头像图片等 |
+| 目录 / 文件                        | 是否提交 Git | 可写权限                                               | 生命周期                                          |
+| :--------------------------------- | :----------: | :----------------------------------------------------- | :------------------------------------------------ |
+| `seeds/**`                         | **✅ 提交**  | 开发者维护，运行期严格只读                             | 仓库自带，所有人拉取代码即具备全套预置模板与标签  |
+| `apps/server/src/db/migrations/**` | **✅ 提交**  | 开发者维护，运行期只读                                 | 数据库元信息与表结构版本演进                      |
+| `data/system/system.db`            | **🚫 禁止**  | 仅启动初始化脚本可写，API 阶段以 `readonly: true` 打开 | 服务启动时按 `seeds/manifest.json` 校验并幂等同步 |
+| `data/users/registry.db`           | **🚫 禁止**  | 后端用户管理服务读写                                   | 首次启动自动创建，记录本机有哪些隔离用户          |
+| `data/users/<user_id>/user.db`     | **🚫 禁止**  | 仅当请求 `X-User-Id == <user_id>` 时可读写             | 创建用户时初始化建表，完全物理隔离                |
+| `data/users/<user_id>/assets/*`    | **🚫 禁止**  | 仅属主用户可读写/访问                                  | 存储用户上传的头像图片等                          |
 
 ### 3.2 本地多用户切换与安全守卫
 
@@ -261,6 +262,7 @@ personal-resume/
 ### 3.3 完整 SQLite 表结构 DDL
 
 所有 SQLite 连接打开时必须执行：
+
 ```sql
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
@@ -427,7 +429,9 @@ CREATE TABLE IF NOT EXISTS user_assets (
 ### 3.4 启动初始化与 Copy-on-Write 模板合并算法（核心规范）
 
 #### 1. 启动一次性幂等初始化（`system-db.ts`）
+
 服务启动、开始监听端口之前必须同步执行：
+
 1. 确保 `data/system/` 与 `data/users/` 目录存在。
 2. 以读写模式临时打开 `data/system/system.db`，建表。
 3. 读取 `seeds/tags.json` 与 `seeds/templates/*.json`，对每份模板用 `packages/protocol` 执行严格校验（若种子文件非法则**立即中止启动并报错**，防止脏数据上线）。
@@ -435,7 +439,9 @@ CREATE TABLE IF NOT EXISTS user_assets (
 5. 关闭读写句柄，随后以 `readonly: true` 重新打开全局只读连接供运行期所有 API 查询。
 
 #### 2. 模板读取合并规则（Effective Template Resolution）
+
 当用户请求模板列表 `GET /api/templates` 或单条模板 `GET /api/templates/:id` 时：
+
 1. 读取 `system_templates`（附带 `system_template_tags`）和当前用户的 `user_templates`。
 2. 构建以 `origin_template_id` 为键的 `overrideMap`（仅限 `override_mode = 'override'`）。
 3. 遍历每条系统预置模板 `sysTpl`：
@@ -460,6 +466,7 @@ CREATE TABLE IF NOT EXISTS user_assets (
    - `canDelete`: `true`
 
 #### 3. 模板写入触发 Copy-on-Write 规则（`PUT /api/templates/:id`）
+
 1. 首先使用 `TemplateProtocolSchema.safeParse(body.definition)` 校验完整协议（不通过直接返回 `400 VALIDATION_ERROR`）。
 2. 检查 `:id` 是否存在于 `system_templates`：
    - **情况 A（目标为预置模板）**：绝不写入 `system.db`！在 `user.db.user_templates` 中对 `origin_template_id = :id AND override_mode = 'override'` 执行 `UPSERT`，写入用户修改后的**完整** `definition_json` 与 `tags_json`（基于预置模板完整数据合并后的全量协议，而非补丁），返回 `source: 'user-override'`。
@@ -483,79 +490,79 @@ CREATE TABLE IF NOT EXISTS user_assets (
 
 #### A. 系统与本地多用户管理（无需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/health` | 健康检查与种子状态 | 无 | `{ status: "ok", seedVersion, playwrightReady }` |
-| `GET` | `/api/v1/users` | 获取本机所有隔离用户列表 | 无 | `UserSummary[]`（按 `last_active_at` 倒序） |
-| `POST` | `/api/v1/users` | 创建新本地隔离用户并初始化其 `user.db` | `{ id?: string, displayName: string, preferredLocale?: 'zh-CN'\|'en-US', seedDemoProfile?: boolean }` | `UserSummary` |
-| `PATCH` | `/api/v1/users/:userId` | 修改用户昵称/偏好语言 | `{ displayName?, preferredLocale?, avatarColor? }` | `UserSummary` |
-| `DELETE` | `/api/v1/users/:userId` | 删除本地用户（需显式确认参数 `?confirm=true`，关闭连接并删除 `data/users/<userId>/`） | `?confirm=true` | `{ deletedUserId }` |
+| Method   | Path                    | 说明                                                                                  | 请求体 / 查询参数                                                                                     | 响应 `data`                                      |
+| :------- | :---------------------- | :------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| `GET`    | `/api/v1/health`        | 健康检查与种子状态                                                                    | 无                                                                                                    | `{ status: "ok", seedVersion, playwrightReady }` |
+| `GET`    | `/api/v1/users`         | 获取本机所有隔离用户列表                                                              | 无                                                                                                    | `UserSummary[]`（按 `last_active_at` 倒序）      |
+| `POST`   | `/api/v1/users`         | 创建新本地隔离用户并初始化其 `user.db`                                                | `{ id?: string, displayName: string, preferredLocale?: 'zh-CN'\|'en-US', seedDemoProfile?: boolean }` | `UserSummary`                                    |
+| `PATCH`  | `/api/v1/users/:userId` | 修改用户昵称/偏好语言                                                                 | `{ displayName?, preferredLocale?, avatarColor? }`                                                    | `UserSummary`                                    |
+| `DELETE` | `/api/v1/users/:userId` | 删除本地用户（需显式确认参数 `?confirm=true`，关闭连接并删除 `data/users/<userId>/`） | `?confirm=true`                                                                                       | `{ deletedUserId }`                              |
 
 #### B. 基础信息留档（Master Profile，需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/profile` | 获取当前用户基础信息留档 | 无 | `{ revision, updatedAt, data: ResumeData }` |
-| `PUT` | `/api/v1/profile` | 全量保存基础信息留档（通过 Zod 校验，自动 `revision + 1`） | `{ data: ResumeData, createArchive?: boolean, archiveNote?: string }` | `{ revision, updatedAt, data: ResumeData }` |
-| `POST` | `/api/v1/profile/import-demo` | 一键填充中文或英文示例基础信息（覆盖前自动留档备份） | `{ locale: 'zh-CN' \| 'en-US' }` | `{ revision, data: ResumeData }` |
-| `POST` | `/api/v1/profile/import-json` | 从外部导出的 JSON 导入基础信息（严格 Schema 校验） | `{ data: ResumeData }` | `{ revision, data: ResumeData }` |
-| `GET` | `/api/v1/profile/archives` | 查看基础信息历史留档列表 | 无 | `ProfileArchiveSummary[]` |
-| `POST` | `/api/v1/profile/archives/:archiveId/restore` | 从指定留档恢复基础信息 | 无 | `{ revision, data: ResumeData }` |
+| Method | Path                                          | 说明                                                       | 请求体 / 查询参数                                                     | 响应 `data`                                 |
+| :----- | :-------------------------------------------- | :--------------------------------------------------------- | :-------------------------------------------------------------------- | :------------------------------------------ |
+| `GET`  | `/api/v1/profile`                             | 获取当前用户基础信息留档                                   | 无                                                                    | `{ revision, updatedAt, data: ResumeData }` |
+| `PUT`  | `/api/v1/profile`                             | 全量保存基础信息留档（通过 Zod 校验，自动 `revision + 1`） | `{ data: ResumeData, createArchive?: boolean, archiveNote?: string }` | `{ revision, updatedAt, data: ResumeData }` |
+| `POST` | `/api/v1/profile/import-demo`                 | 一键填充中文或英文示例基础信息（覆盖前自动留档备份）       | `{ locale: 'zh-CN' \| 'en-US' }`                                      | `{ revision, data: ResumeData }`            |
+| `POST` | `/api/v1/profile/import-json`                 | 从外部导出的 JSON 导入基础信息（严格 Schema 校验）         | `{ data: ResumeData }`                                                | `{ revision, data: ResumeData }`            |
+| `GET`  | `/api/v1/profile/archives`                    | 查看基础信息历史留档列表                                   | 无                                                                    | `ProfileArchiveSummary[]`                   |
+| `POST` | `/api/v1/profile/archives/:archiveId/restore` | 从指定留档恢复基础信息                                     | 无                                                                    | `{ revision, data: ResumeData }`            |
 
 #### C. 岗位标签管理（需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/tags` | 获取合并后的标签列表（系统预置标签 + 当前用户自定义标签） | `?category=role\|style\|stage` | `TagItem[]`（含 `source: 'system' \| 'user'`） |
-| `POST` | `/api/v1/tags` | 创建用户自定义岗位/风格标签 | `{ category, nameZh, nameEn, color? }` | `TagItem` |
-| `DELETE` | `/api/v1/tags/:tagId` | 删除用户自定义标签（系统标签返回 `403 SYSTEM_RESOURCE_READONLY`） | 无 | `{ deletedTagId }` |
+| Method   | Path                  | 说明                                                              | 请求体 / 查询参数                      | 响应 `data`                                    |
+| :------- | :-------------------- | :---------------------------------------------------------------- | :------------------------------------- | :--------------------------------------------- |
+| `GET`    | `/api/v1/tags`        | 获取合并后的标签列表（系统预置标签 + 当前用户自定义标签）         | `?category=role\|style\|stage`         | `TagItem[]`（含 `source: 'system' \| 'user'`） |
+| `POST`   | `/api/v1/tags`        | 创建用户自定义岗位/风格标签                                       | `{ category, nameZh, nameEn, color? }` | `TagItem`                                      |
+| `DELETE` | `/api/v1/tags/:tagId` | 删除用户自定义标签（系统标签返回 `403 SYSTEM_RESOURCE_READONLY`） | 无                                     | `{ deletedTagId }`                             |
 
 #### D. 简历模板管理（含 CoW 与协议校验，需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/templates` | 获取合并后的模板列表（支持按岗位标签多选交集/并集筛选、按模式/来源/关键字筛选） | `?tags=role:backend,style:minimal&match=any\|all&mode=declarative\|custom-html&source=all\|system\|user&q=` | `TemplateListItem[]` |
-| `GET` | `/api/v1/templates/:id` | 获取单个模板完整协议详情（自动走 CoW 合并逻辑） | `?includeOriginal=true`（可选同时返回预置原版用于对比） | `TemplateDetail` |
-| `POST` | `/api/v1/templates` | 创建或导入全新自定义模板 | `{ definition: TemplateProtocol, tagIds?: string[] }` | `TemplateDetail` |
-| `PUT` | `/api/v1/templates/:id` | 更新模板（若为预置模板则自动触发 Copy-on-Write 写入用户库） | `{ definition: TemplateProtocol, tagIds?: string[] }` | `TemplateDetail` |
-| `POST` | `/api/v1/templates/:id/fork` | 基于任意模板克隆一份新模板到当前用户库 | `{ nameZh?: string, nameEn?: string }` | `TemplateDetail` |
-| `POST` | `/api/v1/templates/:id/reset` | 撤销用户对预置模板的覆写，恢复为系统预置原版 | 无 | `TemplateDetail` |
-| `DELETE` | `/api/v1/templates/:id` | 删除用户自建/Fork 模板（预置模板返回 `403`） | 无 | `{ deletedId }` |
-| `POST` | `/api/v1/templates/validate` | 在线校验任意模板协议 JSON（不入库，供编辑器/用户自测） | `{ definition: unknown }` | `{ valid: boolean, errors?: ValidationIssue[], warnings?: string[] }` |
+| Method   | Path                          | 说明                                                                            | 请求体 / 查询参数                                                                                           | 响应 `data`                                                           |
+| :------- | :---------------------------- | :------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| `GET`    | `/api/v1/templates`           | 获取合并后的模板列表（支持按岗位标签多选交集/并集筛选、按模式/来源/关键字筛选） | `?tags=role:backend,style:minimal&match=any\|all&mode=declarative\|custom-html&source=all\|system\|user&q=` | `TemplateListItem[]`                                                  |
+| `GET`    | `/api/v1/templates/:id`       | 获取单个模板完整协议详情（自动走 CoW 合并逻辑）                                 | `?includeOriginal=true`（可选同时返回预置原版用于对比）                                                     | `TemplateDetail`                                                      |
+| `POST`   | `/api/v1/templates`           | 创建或导入全新自定义模板                                                        | `{ definition: TemplateProtocol, tagIds?: string[] }`                                                       | `TemplateDetail`                                                      |
+| `PUT`    | `/api/v1/templates/:id`       | 更新模板（若为预置模板则自动触发 Copy-on-Write 写入用户库）                     | `{ definition: TemplateProtocol, tagIds?: string[] }`                                                       | `TemplateDetail`                                                      |
+| `POST`   | `/api/v1/templates/:id/fork`  | 基于任意模板克隆一份新模板到当前用户库                                          | `{ nameZh?: string, nameEn?: string }`                                                                      | `TemplateDetail`                                                      |
+| `POST`   | `/api/v1/templates/:id/reset` | 撤销用户对预置模板的覆写，恢复为系统预置原版                                    | 无                                                                                                          | `TemplateDetail`                                                      |
+| `DELETE` | `/api/v1/templates/:id`       | 删除用户自建/Fork 模板（预置模板返回 `403`）                                    | 无                                                                                                          | `{ deletedId }`                                                       |
+| `POST`   | `/api/v1/templates/validate`  | 在线校验任意模板协议 JSON（不入库，供编辑器/用户自测）                          | `{ definition: unknown }`                                                                                   | `{ valid: boolean, errors?: ValidationIssue[], warnings?: string[] }` |
 
 #### E. 简历工作副本（派生微调与生成，需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/resumes` | 获取当前用户所有简历工作副本列表 | 无 | `ResumeDocumentSummary[]`（含关联模板名、版本数、是否落后于基础信息 `isProfileOutdated`） |
-| `POST` | `/api/v1/resumes` | 新建简历工作副本（从当前 Master Profile 派生，或从指定版本派生） | `{ title, targetRole?, templateId, locale?, fromVersionId? }` | `ResumeDocumentDetail` |
-| `GET` | `/api/v1/resumes/:id` | 获取简历工作副本完整数据（含当前绑定的完整模板定义） | 无 | `ResumeDocumentDetail` |
-| `PUT` | `/api/v1/resumes/:id` | 保存简历微调内容、切换模板、切换语言或调整模块显隐排序 | `{ title?, targetRole?, templateId?, locale?, data?: ResumeData, includePageNumbers?: boolean \| null }` | `ResumeDocumentDetail` |
-| `POST` | `/api/v1/resumes/:id/sync-profile` | 将 Master Profile 的最新改动同步到当前简历工作副本 | `{ strategy: 'overwrite-all' \| 'merge-sections', sections?: string[] }` | `ResumeDocumentDetail` |
-| `DELETE` | `/api/v1/resumes/:id` | 删除简历及其所有历史版本 | 无 | `{ deletedId }` |
-| `POST` | `/api/v1/resumes/:id/export/pdf` | 直接导出当前工作副本的高保真 PDF | `{ scale?, includePageNumbers? }` | `application/pdf` 二进制流（`Content-Disposition: attachment`） |
+| Method   | Path                               | 说明                                                             | 请求体 / 查询参数                                                                                        | 响应 `data`                                                                               |
+| :------- | :--------------------------------- | :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| `GET`    | `/api/v1/resumes`                  | 获取当前用户所有简历工作副本列表                                 | 无                                                                                                       | `ResumeDocumentSummary[]`（含关联模板名、版本数、是否落后于基础信息 `isProfileOutdated`） |
+| `POST`   | `/api/v1/resumes`                  | 新建简历工作副本（从当前 Master Profile 派生，或从指定版本派生） | `{ title, targetRole?, templateId, locale?, fromVersionId? }`                                            | `ResumeDocumentDetail`                                                                    |
+| `GET`    | `/api/v1/resumes/:id`              | 获取简历工作副本完整数据（含当前绑定的完整模板定义）             | 无                                                                                                       | `ResumeDocumentDetail`                                                                    |
+| `PUT`    | `/api/v1/resumes/:id`              | 保存简历微调内容、切换模板、切换语言或调整模块显隐排序           | `{ title?, targetRole?, templateId?, locale?, data?: ResumeData, includePageNumbers?: boolean \| null }` | `ResumeDocumentDetail`                                                                    |
+| `POST`   | `/api/v1/resumes/:id/sync-profile` | 将 Master Profile 的最新改动同步到当前简历工作副本               | `{ strategy: 'overwrite-all' \| 'merge-sections', sections?: string[] }`                                 | `ResumeDocumentDetail`                                                                    |
+| `DELETE` | `/api/v1/resumes/:id`              | 删除简历及其所有历史版本                                         | 无                                                                                                       | `{ deletedId }`                                                                           |
+| `POST`   | `/api/v1/resumes/:id/export/pdf`   | 直接导出当前工作副本的高保真 PDF                                 | `{ scale?, includePageNumbers? }`                                                                        | `application/pdf` 二进制流（`Content-Disposition: attachment`）                           |
 
 草稿的 `includePageNumbers` 为 `null` 时使用模板页码设置。局部同步保留其余模块的内容，并在仍有模块未同步到当前基础信息修订时保留更新提示。
 
 #### F. 简历版本管理与历史追溯（需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 查询参数 | 响应 `data` |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/resumes/:id/versions` | 获取某简历的全部不可变历史版本列表 | 无 | `ResumeVersionSummary[]`（按 `versionNumber` 倒序） |
-| `POST` | `/api/v1/resumes/:id/versions` | **固化/发布新版本**：冻结当前简历内容快照 + 当前模板完整协议快照 | `{ versionLabel?: string, note?: string }` | `ResumeVersionDetail` |
-| `GET` | `/api/v1/versions/:versionId` | 查看指定版本的完整快照（含 `dataSnapshot` 与 `templateSnapshot`） | 无 | `ResumeVersionDetail` |
-| `GET` | `/api/v1/versions/diff` | 对比两个版本的结构化差异（模块增删、字段变更、模板变更） | `?from=<versionIdA>&to=<versionIdB>` | `VersionDiffReport` |
-| `POST` | `/api/v1/versions/:versionId/restore` | 将指定历史版本回滚覆写到所属草稿，或派生为一份新草稿 | `{ mode: 'overwrite-draft' \| 'create-new-draft', newTitle?: string }` | `ResumeDocumentDetail` |
-| `POST` | `/api/v1/versions/:versionId/export/pdf` | **严格使用该版本的冻结快照**导出高保真 PDF | 无 | `application/pdf` 二进制流 |
-| `GET` | `/api/v1/versions/:versionId/export/json` | 导出该版本的完整快照 JSON（含简历数据与模板协议，支持备份迁移） | 无 | `application/json` 附件下载 |
-| `DELETE` | `/api/v1/versions/:versionId` | 删除指定历史版本 | 无 | `{ deletedVersionId }` |
+| Method   | Path                                      | 说明                                                              | 请求体 / 查询参数                                                      | 响应 `data`                                         |
+| :------- | :---------------------------------------- | :---------------------------------------------------------------- | :--------------------------------------------------------------------- | :-------------------------------------------------- |
+| `GET`    | `/api/v1/resumes/:id/versions`            | 获取某简历的全部不可变历史版本列表                                | 无                                                                     | `ResumeVersionSummary[]`（按 `versionNumber` 倒序） |
+| `POST`   | `/api/v1/resumes/:id/versions`            | **固化/发布新版本**：冻结当前简历内容快照 + 当前模板完整协议快照  | `{ versionLabel?: string, note?: string }`                             | `ResumeVersionDetail`                               |
+| `GET`    | `/api/v1/versions/:versionId`             | 查看指定版本的完整快照（含 `dataSnapshot` 与 `templateSnapshot`） | 无                                                                     | `ResumeVersionDetail`                               |
+| `GET`    | `/api/v1/versions/diff`                   | 对比两个版本的结构化差异（模块增删、字段变更、模板变更）          | `?from=<versionIdA>&to=<versionIdB>`                                   | `VersionDiffReport`                                 |
+| `POST`   | `/api/v1/versions/:versionId/restore`     | 将指定历史版本回滚覆写到所属草稿，或派生为一份新草稿              | `{ mode: 'overwrite-draft' \| 'create-new-draft', newTitle?: string }` | `ResumeDocumentDetail`                              |
+| `POST`   | `/api/v1/versions/:versionId/export/pdf`  | **严格使用该版本的冻结快照**导出高保真 PDF                        | 无                                                                     | `application/pdf` 二进制流                          |
+| `GET`    | `/api/v1/versions/:versionId/export/json` | 导出该版本的完整快照 JSON（含简历数据与模板协议，支持备份迁移）   | 无                                                                     | `application/json` 附件下载                         |
+| `DELETE` | `/api/v1/versions/:versionId`             | 删除指定历史版本                                                  | 无                                                                     | `{ deletedVersionId }`                              |
 
 #### G. 用户静态资源（头像上传，需 `X-User-Id`）
 
-| Method | Path | 说明 | 请求体 / 约束 | 响应 |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/v1/assets/avatar` | 上传用户证件照头像 | `multipart/form-data`，仅允许 `image/png`, `image/jpeg`, `image/webp`，最大 5MB | `{ assetId, url: "/api/v1/assets/<userId>/<assetId>" }` |
-| `GET` | `/api/v1/assets/:userId/:assetId` | 读取用户头像资源（校验 `:userId` 合法性且仅读取该用户 `assets/` 目录） | 无 | 图片二进制流（`Cache-Control: private, max-age=86400`） |
+| Method | Path                              | 说明                                                                   | 请求体 / 约束                                                                   | 响应                                                    |
+| :----- | :-------------------------------- | :--------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :------------------------------------------------------ |
+| `POST` | `/api/v1/assets/avatar`           | 上传用户证件照头像                                                     | `multipart/form-data`，仅允许 `image/png`, `image/jpeg`, `image/webp`，最大 5MB | `{ assetId, url: "/api/v1/assets/<userId>/<assetId>" }` |
+| `GET`  | `/api/v1/assets/:userId/:assetId` | 读取用户头像资源（校验 `:userId` 合法性且仅读取该用户 `assets/` 目录） | 无                                                                              | 图片二进制流（`Cache-Control: private, max-age=86400`） |
 
 ---
 
@@ -563,15 +570,15 @@ CREATE TABLE IF NOT EXISTS user_assets (
 
 ### 5.1 路由地图
 
-| 路由路径 | 页面名称 | 核心职责 |
-| :--- | :--- | :--- |
-| `/onboarding` | 本地用户引导页 | 本机无用户时自动跳转；创建第一个本地隔离工作区，可选一键载入中/英文示例基础信息 |
-| `/profile` | 基础信息工作台 | 左侧模块导航（支持拖拽排序与开关）+ 右侧结构化表单编辑器；支持自定义字段与自定义模块（4 种模板形态）；顶部提供「保存留档」「导入 JSON」「历史留档恢复」 |
-| `/templates` | 简历模板广场 | 顶部多维度岗位标签筛选栏（岗位方向 / 风格调性 / 求职阶段，支持多选筛选与搜索）+ 卡片网格实时微缩预览；支持标注 `系统预置` / `已个性化覆写` / `自建模板`；操作项：使用此模板创建简历、定制编辑、克隆、重置原版、导入自定义模板 JSON |
-| `/templates/:id/edit` | 模板双模式定制器 | 左栏：可视化配置面板（`declarative` 模式下可调色板、字体、字号、页边距、布局骨架、区块变体、岗位标签）+ 代码模式标签页（CodeMirror 编辑完整 JSON 协议，或 `custom-html` 模式下编辑 Handlebars + Scoped CSS，带实时 Zod 校验错误高亮）；右栏：使用当前用户真实基础信息（或示例数据）实时渲染的 A4 预览画布。若编辑预置模板，顶部明确提示「保存时将在您的个人库中生成独立覆写副本，不会影响系统预置模板」 |
-| `/resumes` | 我的简历管理页 | 展示用户所有投递项目草稿卡片（含目标岗位、当前模板、已发布版本数、基础信息同步提醒徽章）；支持一键新建、复制、进入预览工作台、查看版本历史 |
-| `/resumes/:id/studio` | 简历生成与预览工作台 | **核心高频页面**：三段式/双栏可折叠布局。<br>• **左侧控制区（Tab 切换）**：①「内容派生微调」（勾选显隐某段经历、拖拽调序、局部改写文案，带「同步基础信息更新」按钮）②「一键换肤选模板」（按岗位标签筛选模板，点击即时无刷新切换渲染）③「语言与页面设置」（中/英切换、页码开关）<br>• **右侧 A4 预览区**：等比例缩放画布（支持 50%~150% 缩放、适合宽度、分页虚线指示）、顶部快捷栏含「**发布留档为新版本**」「导出高保真 PDF」「浏览器打印」「导出 JSON」 |
-| `/resumes/:id/versions` | 版本追溯与导出中心 | 左侧垂直版本时间轴（展示 `vN`、标签、备注、模板名、创建时间）；右侧支持切换「历史快照精确预览」（使用冻结的 `dataSnapshot + templateSnapshot` 渲染）与「版本对比 Diff」（可视化高亮两个版本间的文案/模块/模板差异）；操作：导出此版本 PDF、导出此版本 JSON、回滚到当前草稿、基于此版本派生新简历 |
+| 路由路径                | 页面名称             | 核心职责                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| :---------------------- | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/onboarding`           | 本地用户引导页       | 本机无用户时自动跳转；创建第一个本地隔离工作区，可选一键载入中/英文示例基础信息                                                                                                                                                                                                                                                                                                                                                                          |
+| `/profile`              | 基础信息工作台       | 左侧模块导航（支持拖拽排序与开关）+ 右侧结构化表单编辑器；支持自定义字段与自定义模块（4 种模板形态）；顶部提供「保存留档」「导入 JSON」「历史留档恢复」                                                                                                                                                                                                                                                                                                  |
+| `/templates`            | 简历模板广场         | 顶部多维度岗位标签筛选栏（岗位方向 / 风格调性 / 求职阶段，支持多选筛选与搜索）+ 卡片网格实时微缩预览；支持标注 `系统预置` / `已个性化覆写` / `自建模板`；操作项：使用此模板创建简历、定制编辑、克隆、重置原版、导入自定义模板 JSON                                                                                                                                                                                                                       |
+| `/templates/:id/edit`   | 模板双模式定制器     | 左栏：可视化配置面板（`declarative` 模式下可调色板、字体、字号、页边距、布局骨架、区块变体、岗位标签）+ 代码模式标签页（CodeMirror 编辑完整 JSON 协议，或 `custom-html` 模式下编辑 Handlebars + Scoped CSS，带实时 Zod 校验错误高亮）；右栏：使用当前用户真实基础信息（或示例数据）实时渲染的 A4 预览画布。若编辑预置模板，顶部明确提示「保存时将在您的个人库中生成独立覆写副本，不会影响系统预置模板」                                                  |
+| `/resumes`              | 我的简历管理页       | 展示用户所有投递项目草稿卡片（含目标岗位、当前模板、已发布版本数、基础信息同步提醒徽章）；支持一键新建、复制、进入预览工作台、查看版本历史                                                                                                                                                                                                                                                                                                               |
+| `/resumes/:id/studio`   | 简历生成与预览工作台 | **核心高频页面**：三段式/双栏可折叠布局。<br>• **左侧控制区（Tab 切换）**：①「内容派生微调」（勾选显隐某段经历、拖拽调序、局部改写文案，带「同步基础信息更新」按钮）②「一键换肤选模板」（按岗位标签筛选模板，点击即时无刷新切换渲染）③「语言与页面设置」（中/英切换、页码开关）<br>• **右侧 A4 预览区**：等比例缩放画布（支持 50%~150% 缩放、适合宽度、分页虚线指示）、顶部快捷栏含「**发布留档为新版本**」「导出高保真 PDF」「浏览器打印」「导出 JSON」 |
+| `/resumes/:id/versions` | 版本追溯与导出中心   | 左侧垂直版本时间轴（展示 `vN`、标签、备注、模板名、创建时间）；右侧支持切换「历史快照精确预览」（使用冻结的 `dataSnapshot + templateSnapshot` 渲染）与「版本对比 Diff」（可视化高亮两个版本间的文案/模块/模板差异）；操作：导出此版本 PDF、导出此版本 JSON、回滚到当前草稿、基于此版本派生新简历                                                                                                                                                         |
 
 ### 5.2 前端关键体验细节要求
 
@@ -596,20 +603,20 @@ CREATE TABLE IF NOT EXISTS user_assets (
 ```ts
 export interface RenderOptions {
   locale: 'zh-CN' | 'en-US';
-  assetBaseUrl?: string;        // 前端为 ''，后端 Playwright 渲染时为 'http://127.0.0.1:<port>' 或内联 data URI
-  showPageBreakGuides?: boolean;// 仅前端预览画布开启 A4 分页参考虚线，导出 PDF 时强制 false
+  assetBaseUrl?: string; // 前端为 ''，后端 Playwright 渲染时为 'http://127.0.0.1:<port>' 或内联 data URI
+  showPageBreakGuides?: boolean; // 仅前端预览画布开启 A4 分页参考虚线，导出 PDF 时强制 false
   includePageNumbers?: boolean; // 是否显示页脚页码
 }
 
 export interface RenderResult {
-  html: string;                 // 完整自包含 <!DOCTYPE html>...</html> 文档
-  warnings: string[];           // 渲染过程中的非致命告警（如未知自定义字段降级提示）
+  html: string; // 完整自包含 <!DOCTYPE html>...</html> 文档
+  warnings: string[]; // 渲染过程中的非致命告警（如未知自定义字段降级提示）
 }
 
 export function renderResumeHtml(
   resume: ResumeData,
   template: TemplateProtocol,
-  options: RenderOptions
+  options: RenderOptions,
 ): RenderResult;
 ```
 
@@ -623,9 +630,9 @@ export function renderResumeHtml(
 4. **PDF 打印参数（严格对齐模板 `page` 协议）**：
    ```ts
    const pdfBuffer = await page.pdf({
-     format: template.page.size,        // 'A4' | 'Letter'
-     printBackground: true,             // 必须 true，保留侧边栏/表头色块与徽章背景
-     preferCSSPageSize: true,           // 尊重模板 @page { size; margin; }
+     format: template.page.size, // 'A4' | 'Letter'
+     printBackground: true, // 必须 true，保留侧边栏/表头色块与徽章背景
+     preferCSSPageSize: true, // 尊重模板 @page { size; margin; }
      displayHeaderFooter: false,
    });
    ```
@@ -636,13 +643,13 @@ export function renderResumeHtml(
 
 ## 7. 安全规范与校验边界
 
-| 风险点 | 防护措施 |
-| :--- | :--- |
-| **用户数据意外提交 Git** | `.gitignore` 严格屏蔽 `data/` 与 `*.db*`；开发文档与测试脚本检查 `git status` 不含运行期数据 |
-| **跨用户越权/路径穿越** | `X-User-Id` 强正则校验 + `path.resolve` 前缀边界断言；资产路由校验路径只允许落在 `data/users/<userId>/assets/` |
-| **自定义模板 XSS 注入** | ① `custom-html` 编译关闭 Handlebars 原型属性访问（`allowProtoPropertiesByDefault: false`）② 渲染产物必经 `DOMPurify` 白名单清洗（剔除 `<script>`, `<iframe>`, `<object>`, `<embed>`, `on*`, `javascript:`）③ 前端预览 iframe 严禁 `allow-scripts` ④ 后端 Playwright 开启 `javaScriptEnabled: false` |
-| **恶意 CSS 外链/样式逃逸** | `customCss` 校验禁止 `@import`、`expression(`、`behavior:` 及外部 `http(s)://` URL（仅允许安全颜色/排版属性与 `data:image/`），并由渲染器统一包裹在 `.resume-root` 作用域下 |
-| **预置系统模板遭破坏** | `data/system/system.db` 运行期以 `readonly: true` 打开；所有修改预置模板的请求强制走 Copy-on-Write 写入 `user.db` |
+| 风险点                     | 防护措施                                                                                                                                                                                                                                                                                            |
+| :------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **用户数据意外提交 Git**   | `.gitignore` 严格屏蔽 `data/` 与 `*.db*`；开发文档与测试脚本检查 `git status` 不含运行期数据                                                                                                                                                                                                        |
+| **跨用户越权/路径穿越**    | `X-User-Id` 强正则校验 + `path.resolve` 前缀边界断言；资产路由校验路径只允许落在 `data/users/<userId>/assets/`                                                                                                                                                                                      |
+| **自定义模板 XSS 注入**    | ① `custom-html` 编译关闭 Handlebars 原型属性访问（`allowProtoPropertiesByDefault: false`）② 渲染产物必经 `DOMPurify` 白名单清洗（剔除 `<script>`, `<iframe>`, `<object>`, `<embed>`, `on*`, `javascript:`）③ 前端预览 iframe 严禁 `allow-scripts` ④ 后端 Playwright 开启 `javaScriptEnabled: false` |
+| **恶意 CSS 外链/样式逃逸** | `customCss` 校验禁止 `@import`、`expression(`、`behavior:` 及外部 `http(s)://` URL（仅允许安全颜色/排版属性与 `data:image/`），并由渲染器统一包裹在 `.resume-root` 作用域下                                                                                                                         |
+| **预置系统模板遭破坏**     | `data/system/system.db` 运行期以 `readonly: true` 打开；所有修改预置模板的请求强制走 Copy-on-Write 写入 `user.db`                                                                                                                                                                                   |
 
 ---
 

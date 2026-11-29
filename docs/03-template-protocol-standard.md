@@ -10,10 +10,10 @@
 
 `TemplateProtocol v1.0` 支持两种互补的模板渲染模式，通过顶层 `mode` 字段区分：
 
-| 模式 | `mode` 值 | 适用人群与场景 | 优势 |
-| :--- | :--- | :--- | :--- |
-| **声明式 JSON DSL 模式（默认推荐）** | `"declarative"` | 90% 用户、可视化编辑器微调、AI 稳定生成 | **零代码、零 XSS 风险**；通过详尽的页面、网格、设计令牌（Design Tokens）、区块变体与可选 Scoped CSS 覆盖，即可组合出上百种精致简历风格；且天然适配系统可视化面板调节。 |
-| **高阶自定义 HTML/CSS 模式** | `"custom-html"` | 前端开发者、设计师或需要极致非标创意排版（如斜切色块、特殊信息图）的用户 | 提供 **Handlebars HTML 模板 + Scoped CSS**，类似 JSON Resume 主题，享受 100% 自由 DOM 结构控制，同时自动受 DOMPurify 安全清洗与打印沙箱保护。 |
+| 模式                                 | `mode` 值       | 适用人群与场景                                                           | 优势                                                                                                                                                                   |
+| :----------------------------------- | :-------------- | :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **声明式 JSON DSL 模式（默认推荐）** | `"declarative"` | 90% 用户、可视化编辑器微调、AI 稳定生成                                  | **零代码、零 XSS 风险**；通过详尽的页面、网格、设计令牌（Design Tokens）、区块变体与可选 Scoped CSS 覆盖，即可组合出上百种精致简历风格；且天然适配系统可视化面板调节。 |
+| **高阶自定义 HTML/CSS 模式**         | `"custom-html"` | 前端开发者、设计师或需要极致非标创意排版（如斜切色块、特殊信息图）的用户 | 提供 **Handlebars HTML 模板 + Scoped CSS**，类似 JSON Resume 主题，享受 100% 自由 DOM 结构控制，同时自动受 DOMPurify 安全清洗与打印沙箱保护。                          |
 
 ### 1.1 通用顶层结构
 
@@ -21,33 +21,33 @@
 
 ```ts
 export interface TemplateProtocol {
-  protocolVersion: '1.0';              // 必填，固定 "1.0"
-  id: string;                          // 模板唯一标识符，正则 ^[a-z0-9][a-z0-9-_]{2,63}$
+  protocolVersion: '1.0'; // 必填，固定 "1.0"
+  id: string; // 模板唯一标识符，正则 ^[a-z0-9][a-z0-9-_]{2,63}$
   mode: 'declarative' | 'custom-html'; // 渲染模式
 
   meta: {
-    nameZh: string;                    // 中文名称，如 "极客清朗单栏"
-    nameEn: string;                    // 英文名称，如 "Tech Modern Clean"
-    descriptionZh: string;             // 中文风格与适用场景简介
-    descriptionEn: string;             // 英文简介
-    author: string;                    // 作者名（系统预置为 "Personal Resume Official"）
-    version: string;                   // 模板语义版本，如 "1.0.0"
+    nameZh: string; // 中文名称，如 "极客清朗单栏"
+    nameEn: string; // 英文名称，如 "Tech Modern Clean"
+    descriptionZh: string; // 中文风格与适用场景简介
+    descriptionEn: string; // 英文简介
+    author: string; // 作者名（系统预置为 "Personal Resume Official"）
+    version: string; // 模板语义版本，如 "1.0.0"
     supportedLocales: ('zh-CN' | 'en-US')[];
-    recommendedTags: string[];         // 推荐岗位/风格标签 ID 数组，如 ["role:backend", "style:ats-friendly"]
+    recommendedTags: string[]; // 推荐岗位/风格标签 ID 数组，如 ["role:backend", "style:ats-friendly"]
     capabilities: {
-      supportsAvatar: boolean;         // 是否支持显示证件照头像
-      supportsTwoColumn: boolean;      // 是否包含多栏布局
-      atsFriendly: boolean;            // 是否针对 ATS 解析做纯线性结构优化
+      supportsAvatar: boolean; // 是否支持显示证件照头像
+      supportsTwoColumn: boolean; // 是否包含多栏布局
+      atsFriendly: boolean; // 是否针对 ATS 解析做纯线性结构优化
       supportsCustomSections: boolean; // 是否支持渲染用户自定义模块（强烈建议 true）
     };
   };
 
-  page: PageConfig;                    // 页面尺寸、边距、分页与页眉页脚规范（双模式共用）
-  tokens: DesignTokens;                // 设计令牌：配色、字体、字号、间距、圆角、边框（双模式共用，自动注入为 CSS Variables）
+  page: PageConfig; // 页面尺寸、边距、分页与页眉页脚规范（双模式共用）
+  tokens: DesignTokens; // 设计令牌：配色、字体、字号、间距、圆角、边框（双模式共用，自动注入为 CSS Variables）
 
-  declarative?: DeclarativeConfig;     // 当 mode === 'declarative' 时必填
-  customHtml?: CustomHtmlConfig;       // 当 mode === 'custom-html' 时必填
-  customCss?: string;                  // 可选：附加 Scoped CSS 覆写（双模式均可用，受安全校验约束）
+  declarative?: DeclarativeConfig; // 当 mode === 'declarative' 时必填
+  customHtml?: CustomHtmlConfig; // 当 mode === 'custom-html' 时必填
+  customCss?: string; // 可选：附加 Scoped CSS 覆写（双模式均可用，受安全校验约束）
 }
 ```
 
@@ -73,16 +73,16 @@ export interface TemplateProtocol {
 }
 ```
 
-| 字段 | 允许值 / 单位 | 说明 |
-| :--- | :--- | :--- |
-| `size` | `"A4"` \| `"Letter"` | 纸张规格。A4 为 `210mm × 297mm`（国内标准），Letter 为 `8.5in × 11in`（北美标准） |
-| `orientation` | `"portrait"` | 固定纵向（预留枚举） |
-| `marginMm` | `{ top, right, bottom, left }` (`0` ~ `35`) | 页面打印安全边距（毫米）。若采用全出血顶部横幅或侧边栏，可将对应方向设为 `0`，由内部容器控制 padding |
-| `backgroundColor` | Hex 颜色 | 纸张底色，通常 `#FFFFFF` 或极浅米白 `#FCFBF9` |
-| `pagination.avoidBreakInsideItems` | `boolean` | 为 `true` 时对单条经历卡片施加 `break-inside: avoid`，防止同一段工作经历被硬生生从中间劈成两页 |
-| `pagination.keepHeadingWithNext` | `boolean` | 为 `true` 时对区块标题施加 `break-after: avoid`，防止出现“页尾孤立标题” |
-| `pagination.showPageNumbers` | `boolean` | 是否在页脚打印页码 |
-| `pagination.pageNumberPosition` | `"bottom-left"` \| `"bottom-center"` \| `"bottom-right"` | 页码位置 |
+| 字段                               | 允许值 / 单位                                            | 说明                                                                                                 |
+| :--------------------------------- | :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| `size`                             | `"A4"` \| `"Letter"`                                     | 纸张规格。A4 为 `210mm × 297mm`（国内标准），Letter 为 `8.5in × 11in`（北美标准）                    |
+| `orientation`                      | `"portrait"`                                             | 固定纵向（预留枚举）                                                                                 |
+| `marginMm`                         | `{ top, right, bottom, left }` (`0` ~ `35`)              | 页面打印安全边距（毫米）。若采用全出血顶部横幅或侧边栏，可将对应方向设为 `0`，由内部容器控制 padding |
+| `backgroundColor`                  | Hex 颜色                                                 | 纸张底色，通常 `#FFFFFF` 或极浅米白 `#FCFBF9`                                                        |
+| `pagination.avoidBreakInsideItems` | `boolean`                                                | 为 `true` 时对单条经历卡片施加 `break-inside: avoid`，防止同一段工作经历被硬生生从中间劈成两页       |
+| `pagination.keepHeadingWithNext`   | `boolean`                                                | 为 `true` 时对区块标题施加 `break-after: avoid`，防止出现“页尾孤立标题”                              |
+| `pagination.showPageNumbers`       | `boolean`                                                | 是否在页脚打印页码                                                                                   |
+| `pagination.pageNumberPosition`    | `"bottom-left"` \| `"bottom-center"` \| `"bottom-right"` | 页码位置                                                                                             |
 
 ### 2.2 `tokens`（设计令牌 Design Tokens）
 
@@ -160,15 +160,15 @@ export interface TemplateProtocol {
 }
 ```
 
-| 字段 | 允许值 | 说明 |
-| :--- | :--- | :--- |
-| `type` | `"single-column"` \| `"two-column-left"` \| `"two-column-right"` \| `"top-banner-two-column"` \| `"editorial-split"` | 5 种标准简历布局骨架：<br>• `single-column`：经典单栏（ATS 最友好）<br>• `two-column-left`：左侧边栏 + 右侧主内容<br>• `two-column-right`：左侧主内容 + 右侧边栏<br>• `top-banner-two-column`：顶部通栏深色/浅色名片横幅 + 下方双栏<br>• `editorial-split`：左侧窄标（区块标题在左列）+ 右侧宽内容（杂志/设计风） |
-| `sidebarWidthPercent` | `22` ~ `42`（数字） | 双栏或 `editorial-split` 模式下侧栏占比百分比 |
-| `sidebarFullHeight` | `boolean` | 侧边栏背景色是否撑满整页高度 |
-| `headerPlacement` | `"top"` \| `"sidebar"` \| `"main"` | 个人信息头部放置区域（`top`=通栏顶部，`sidebar`=侧栏顶端，`main`=主栏顶端） |
-| `sidebarSections` | `SectionKey[]` | 指定落入侧边栏的区块键名（双栏模式有效） |
-| `mainSections` | `SectionKey[]` | 指定落入主栏的区块键名 |
-| `unassignedSectionTarget` | `"main"` \| `"sidebar"` | 用户新增的任意 `custom:<id>` 模块若未显式出现在上面列表时，自动落入的目标栏位（默认 `"main"`），同时尊重用户在 `ResumeData.sectionOrder` 中的先后顺序 |
+| 字段                      | 允许值                                                                                                               | 说明                                                                                                                                                                                                                                                                                                              |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                    | `"single-column"` \| `"two-column-left"` \| `"two-column-right"` \| `"top-banner-two-column"` \| `"editorial-split"` | 5 种标准简历布局骨架：<br>• `single-column`：经典单栏（ATS 最友好）<br>• `two-column-left`：左侧边栏 + 右侧主内容<br>• `two-column-right`：左侧主内容 + 右侧边栏<br>• `top-banner-two-column`：顶部通栏深色/浅色名片横幅 + 下方双栏<br>• `editorial-split`：左侧窄标（区块标题在左列）+ 右侧宽内容（杂志/设计风） |
+| `sidebarWidthPercent`     | `22` ~ `42`（数字）                                                                                                  | 双栏或 `editorial-split` 模式下侧栏占比百分比                                                                                                                                                                                                                                                                     |
+| `sidebarFullHeight`       | `boolean`                                                                                                            | 侧边栏背景色是否撑满整页高度                                                                                                                                                                                                                                                                                      |
+| `headerPlacement`         | `"top"` \| `"sidebar"` \| `"main"`                                                                                   | 个人信息头部放置区域（`top`=通栏顶部，`sidebar`=侧栏顶端，`main`=主栏顶端）                                                                                                                                                                                                                                       |
+| `sidebarSections`         | `SectionKey[]`                                                                                                       | 指定落入侧边栏的区块键名（双栏模式有效）                                                                                                                                                                                                                                                                          |
+| `mainSections`            | `SectionKey[]`                                                                                                       | 指定落入主栏的区块键名                                                                                                                                                                                                                                                                                            |
+| `unassignedSectionTarget` | `"main"` \| `"sidebar"`                                                                                              | 用户新增的任意 `custom:<id>` 模块若未显式出现在上面列表时，自动落入的目标栏位（默认 `"main"`），同时尊重用户在 `ResumeData.sectionOrder` 中的先后顺序                                                                                                                                                             |
 
 ### 3.2 `declarative.header`（个人信息页眉配置）
 
@@ -268,10 +268,11 @@ export interface TemplateProtocol {
 ```
 
 #### 各变体枚举一览：
+
 - **`bulletStyle`**：`"disc"`（实心圆点） | `"dash"`（短横 `–`） | `"arrow"`（小三角 `▸`） | `"square"`（小方块） | `"none"`
 - **`work.variant` / `projects.variant` / `education.variant`**：
   - `"classic-two-line"`：第一行（左：公司/学校，右：时间），第二行（左：职位/专业，右：地点/GPA），下方要点
-  - `"compact-inline"`：单行紧凑排列（公司 · 职位 | 地点  右对齐时间），大幅节省纵向空间，适合 1 页高密度简历
+  - `"compact-inline"`：单行紧凑排列（公司 · 职位 | 地点 右对齐时间），大幅节省纵向空间，适合 1 页高密度简历
   - `"timeline"`：左侧垂直时间轴连线与主色圆点，右侧经历内容（现代科技/设计风）
   - `"card"`：每段经历带微弱浅底色与圆角边框包裹
   - `"left-date-column"`：左侧固定宽度时间列（如 `88px`），右侧主内容列（杂志/学术风）
@@ -302,27 +303,27 @@ export interface TemplateProtocol {
 
 渲染器会将以下标准对象注入 Handlebars 模板：
 
-| 变量名 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| `resume` | `ResumeData` | 完整的标准化简历数据（`resume.basics.name`, `resume.work`, ...） |
-| `orderedSections` | `ResolvedSection[]` | **强烈推荐遍历此数组**：已按 `sectionOrder` 排好序、已过滤隐藏/空区块、已自动解析中英标题（每项含 `{ key, title, isCustom, customType, data }`） |
-| `locale` | `'zh-CN' \| 'en-US'` | 当前渲染语言 |
-| `t` | `Record<string, string>` | 按 `locale` 解析好的默认系统标签字典（如 `t.present`、`t.email`、`t.phone`、`t.gpa`） |
-| `tokens` | `DesignTokens` | 当前模板的设计令牌对象 |
-| `page` | `PageConfig` | 页面参数 |
+| 变量名            | 类型                     | 说明                                                                                                                                             |
+| :---------------- | :----------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resume`          | `ResumeData`             | 完整的标准化简历数据（`resume.basics.name`, `resume.work`, ...）                                                                                 |
+| `orderedSections` | `ResolvedSection[]`      | **强烈推荐遍历此数组**：已按 `sectionOrder` 排好序、已过滤隐藏/空区块、已自动解析中英标题（每项含 `{ key, title, isCustom, customType, data }`） |
+| `locale`          | `'zh-CN' \| 'en-US'`     | 当前渲染语言                                                                                                                                     |
+| `t`               | `Record<string, string>` | 按 `locale` 解析好的默认系统标签字典（如 `t.present`、`t.email`、`t.phone`、`t.gpa`）                                                            |
+| `tokens`          | `DesignTokens`           | 当前模板的设计令牌对象                                                                                                                           |
+| `page`            | `PageConfig`             | 页面参数                                                                                                                                         |
 
 ### 4.2 内置标准 Handlebars Helpers（开箱即用）
 
-| Helper | 用法示例 | 作用 |
-| :--- | :--- | :--- |
-| `formatDate` | `{{formatDate startDate "YYYY.MM"}}` | 按格式渲染标准日期 |
-| `dateRange` | `{{dateRange startDate endDate isCurrent "YYYY.MM"}}` | 自动拼接起止时间并处理 `至今 / Present` |
-| `md` | `{{{md summary}}}` | 安全渲染行内 Markdown（加粗/斜体/代码/链接），经 DOMPurify 清洗 |
-| `join` | `{{join techStack " · "}}` | 用指定分隔符拼接字符串数组 |
-| `eq` / `ne` / `and` / `or` | `{{#if (eq locale "zh-CN")}}...{{/if}}` | 常用逻辑判断 |
-| `hasVisible` | `{{#if (hasVisible resume.work)}}...{{/if}}` | 判断数组中是否存在至少一条 `visible === true` 的条目 |
-| `visibleItems` | `{{#each (visibleItems resume.work)}}...{{/each}}` | 仅迭代 `visible === true` 的条目 |
-| `skillPercent` | `{{skillPercent level score}}` | 返回 `0`~`100` 的技能熟练度数值 |
+| Helper                     | 用法示例                                              | 作用                                                            |
+| :------------------------- | :---------------------------------------------------- | :-------------------------------------------------------------- |
+| `formatDate`               | `{{formatDate startDate "YYYY.MM"}}`                  | 按格式渲染标准日期                                              |
+| `dateRange`                | `{{dateRange startDate endDate isCurrent "YYYY.MM"}}` | 自动拼接起止时间并处理 `至今 / Present`                         |
+| `md`                       | `{{{md summary}}}`                                    | 安全渲染行内 Markdown（加粗/斜体/代码/链接），经 DOMPurify 清洗 |
+| `join`                     | `{{join techStack " · "}}`                            | 用指定分隔符拼接字符串数组                                      |
+| `eq` / `ne` / `and` / `or` | `{{#if (eq locale "zh-CN")}}...{{/if}}`               | 常用逻辑判断                                                    |
+| `hasVisible`               | `{{#if (hasVisible resume.work)}}...{{/if}}`          | 判断数组中是否存在至少一条 `visible === true` 的条目            |
+| `visibleItems`             | `{{#each (visibleItems resume.work)}}...{{/each}}`    | 仅迭代 `visible === true` 的条目                                |
+| `skillPercent`             | `{{skillPercent level score}}`                        | 返回 `0`~`100` 的技能熟练度数值                                 |
 
 ### 4.3 安全约束与 Scoped CSS 规范（强校验）
 
@@ -425,7 +426,17 @@ export interface TemplateProtocol {
       "sidebarFullHeight": false,
       "headerPlacement": "top",
       "sidebarSections": [],
-      "mainSections": ["summary", "work", "projects", "skills", "education", "certifications", "awards", "languages", "publications"],
+      "mainSections": [
+        "summary",
+        "work",
+        "projects",
+        "skills",
+        "education",
+        "certifications",
+        "awards",
+        "languages",
+        "publications"
+      ],
       "unassignedSectionTarget": "main"
     },
     "header": {

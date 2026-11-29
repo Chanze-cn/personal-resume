@@ -21,41 +21,45 @@
 ```ts
 export interface ResumeData {
   schemaVersion: '1.0';
-  locale: 'zh-CN' | 'en-US';            // 当前内容默认语言
-  sectionOrder: SectionKey[];           // 决定主流程中各模块逻辑排序（含 custom:<id>）
-  sectionMeta: Record<string, {         // 可覆盖任意内置模块的显示标题与全局开关
-    visible: boolean;
-    title?: string;                     // 若为空则使用系统按 locale 提供的默认标题
-  }>;
+  locale: 'zh-CN' | 'en-US'; // 当前内容默认语言
+  sectionOrder: SectionKey[]; // 决定主流程中各模块逻辑排序（含 custom:<id>）
+  sectionMeta: Record<
+    string,
+    {
+      // 可覆盖任意内置模块的显示标题与全局开关
+      visible: boolean;
+      title?: string; // 若为空则使用系统按 locale 提供的默认标题
+    }
+  >;
 
-  basics: BasicsInfo;                   // 基本信息与联系方式
-  summary: SummarySection;              // 个人优势 / 职业摘要
-  work: WorkItem[];                     // 工作 / 实习经历
-  projects: ProjectItem[];              // 项目经历
-  education: EducationItem[];           // 教育背景
-  skills: SkillGroup[];                 // 专业技能（按组分类）
-  certifications: CertificationItem[];  // 资格证书
-  awards: AwardItem[];                  // 荣誉奖项 / 竞赛
-  languages: LanguageItem[];            // 语言能力
-  publications: PublicationItem[];      // 论文 / 专利 / 著作
-  customSections: CustomSection[];      // 用户自定义模块数组
+  basics: BasicsInfo; // 基本信息与联系方式
+  summary: SummarySection; // 个人优势 / 职业摘要
+  work: WorkItem[]; // 工作 / 实习经历
+  projects: ProjectItem[]; // 项目经历
+  education: EducationItem[]; // 教育背景
+  skills: SkillGroup[]; // 专业技能（按组分类）
+  certifications: CertificationItem[]; // 资格证书
+  awards: AwardItem[]; // 荣誉奖项 / 竞赛
+  languages: LanguageItem[]; // 语言能力
+  publications: PublicationItem[]; // 论文 / 专利 / 著作
+  customSections: CustomSection[]; // 用户自定义模块数组
 }
 ```
 
 ### 2.1 内置区块键名（`SectionKey`）与中英默认标题
 
-| `SectionKey` | 中文默认标题（`zh-CN`） | 英文默认标题（`en-US`） |
-| :--- | :--- | :--- |
-| `summary` | 个人优势 | Professional Summary |
-| `work` | 工作经历 | Work Experience |
-| `projects` | 项目经历 | Projects |
-| `education` | 教育背景 | Education |
-| `skills` | 专业技能 | Skills |
-| `certifications` | 证书资质 | Certifications |
-| `awards` | 荣誉奖项 | Honors & Awards |
-| `languages` | 语言能力 | Languages |
-| `publications` | 论文与专利 | Publications & Patents |
-| `custom:<id>` | 使用 `CustomSection.title` | 使用 `CustomSection.title` |
+| `SectionKey`     | 中文默认标题（`zh-CN`）    | 英文默认标题（`en-US`）    |
+| :--------------- | :------------------------- | :------------------------- |
+| `summary`        | 个人优势                   | Professional Summary       |
+| `work`           | 工作经历                   | Work Experience            |
+| `projects`       | 项目经历                   | Projects                   |
+| `education`      | 教育背景                   | Education                  |
+| `skills`         | 专业技能                   | Skills                     |
+| `certifications` | 证书资质                   | Certifications             |
+| `awards`         | 荣誉奖项                   | Honors & Awards            |
+| `languages`      | 语言能力                   | Languages                  |
+| `publications`   | 论文与专利                 | Publications & Patents     |
+| `custom:<id>`    | 使用 `CustomSection.title` | 使用 `CustomSection.title` |
 
 > **防御性渲染铁律**：任意数组为空，或某区块 `sectionMeta[key].visible === false`，或某区块内所有条目 `visible === false` 时，渲染引擎**必须自动隐藏该整个区块及其标题**，严禁渲染空标题或空白占位块。
 
@@ -65,34 +69,35 @@ export interface ResumeData {
 
 ### 3.1 `basics`（基本信息与联系方式）
 
-| 字段 | 类型 | 必填 | 说明 |
-| :--- | :--- | :---: | :--- |
-| `name` | `string` | 是 | 姓名（中英文皆可） |
-| `headline` | `string` | 否 | 职业头衔 / 求职意向岗位，如 `高级后端开发工程师` |
-| `avatar` | `string` | 否 | 头像地址（系统上传路径 `/api/v1/assets/...` 或 `data:image/...`；模板可独立决定是否展示） |
-| `email` | `string` | 否 | 电子邮箱 |
-| `phone` | `string` | 否 | 手机号 / 联系电话 |
-| `location` | `string` | 否 | 现居地 / 期望工作城市，如 `上海 · 可远程` |
-| `website` | `string` | 否 | 个人主页 / 作品集 URL |
-| `yearsOfExperience` | `string` | 否 | 工作年限，如 `5年经验` / `应届生` |
-| `birthDate` | `string` | 否 | 出生年月或年龄（可选，国内常用，海外 ATS 模板可配置隐藏） |
-| `jobStatus` | `string` | 否 | 求职状态，如 `离职-随时到岗` / `在职-看机会` |
-| `expectedSalary` | `string` | 否 | 期望薪资（可选） |
-| `links` | `SocialLink[]` | 否 | 社交/技术主页链接列表：`{ id, platform, label, url, visible }`（`platform`: `github \| linkedin \| blog \| portfolio \| behance \| dribbble \| other`） |
-| `customFields` | `CustomMetaField[]` | 否 | 用户自定义基本信息键值对：`{ id, label, value, icon?, visible }`（如 `政治面貌: 中共党员`、`GitHub Stars: 3.2k`） |
+| 字段                | 类型                | 必填 | 说明                                                                                                                                                    |
+| :------------------ | :------------------ | :--: | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`              | `string`            |  是  | 姓名（中英文皆可）                                                                                                                                      |
+| `headline`          | `string`            |  否  | 职业头衔 / 求职意向岗位，如 `高级后端开发工程师`                                                                                                        |
+| `avatar`            | `string`            |  否  | 头像地址（系统上传路径 `/api/v1/assets/...` 或 `data:image/...`；模板可独立决定是否展示）                                                               |
+| `email`             | `string`            |  否  | 电子邮箱                                                                                                                                                |
+| `phone`             | `string`            |  否  | 手机号 / 联系电话                                                                                                                                       |
+| `location`          | `string`            |  否  | 现居地 / 期望工作城市，如 `上海 · 可远程`                                                                                                               |
+| `website`           | `string`            |  否  | 个人主页 / 作品集 URL                                                                                                                                   |
+| `yearsOfExperience` | `string`            |  否  | 工作年限，如 `5年经验` / `应届生`                                                                                                                       |
+| `birthDate`         | `string`            |  否  | 出生年月或年龄（可选，国内常用，海外 ATS 模板可配置隐藏）                                                                                               |
+| `jobStatus`         | `string`            |  否  | 求职状态，如 `离职-随时到岗` / `在职-看机会`                                                                                                            |
+| `expectedSalary`    | `string`            |  否  | 期望薪资（可选）                                                                                                                                        |
+| `links`             | `SocialLink[]`      |  否  | 社交/技术主页链接列表：`{ id, platform, label, url, visible }`（`platform`: `github \| linkedin \| blog \| portfolio \| behance \| dribbble \| other`） |
+| `customFields`      | `CustomMetaField[]` |  否  | 用户自定义基本信息键值对：`{ id, label, value, icon?, visible }`（如 `政治面貌: 中共党员`、`GitHub Stars: 3.2k`）                                       |
 
 ### 3.2 `summary`（个人优势 / 职业摘要）
 
 ```ts
 export interface SummarySection {
-  content: string;     // 支持轻量 Markdown 段落或要点（- 开头）
-  highlights: string[];// 可选：核心标签亮点（如 ["高并发架构", "0-1 团队搭建", "中英双语"]）
+  content: string; // 支持轻量 Markdown 段落或要点（- 开头）
+  highlights: string[]; // 可选：核心标签亮点（如 ["高并发架构", "0-1 团队搭建", "中英双语"]）
 }
 ```
 
 ### 3.3 `work`（工作 / 实习经历）
 
 每个条目 `WorkItem` 包含：
+
 - `id: string`（UUID，用于拖拽排序、派生微调与版本 Diff 精准追踪）
 - `visible: boolean`（默认 `true`，派生微调时可一键隐藏不相关经历）
 - `company: string`（公司名称）
@@ -110,6 +115,7 @@ export interface SummarySection {
 ### 3.4 `projects`（项目经历）
 
 每个条目 `ProjectItem` 包含：
+
 - `id: string`、`visible: boolean`
 - `name: string`（项目名称）
 - `role?: string`（担任角色，如 `核心架构师 / 负责人`）
@@ -123,6 +129,7 @@ export interface SummarySection {
 ### 3.5 `education`（教育背景）
 
 每个条目 `EducationItem` 包含：
+
 - `id: string`、`visible: boolean`
 - `institution: string`（院校名称）
 - `degree: string`（学历/学位，如 `硕士` / `本科` / `B.S.`）
@@ -136,6 +143,7 @@ export interface SummarySection {
 ### 3.6 `skills`（专业技能）
 
 每个条目 `SkillGroup` 包含：
+
 - `id: string`、`visible: boolean`
 - `category: string`（分组名称，如 `编程语言`、`后端框架与中间件`、`产品与设计工具`）
 - `items: SkillItem[]`：
@@ -157,8 +165,8 @@ export interface SummarySection {
 
 ```ts
 export interface CustomSection {
-  id: string;                 // 对应 sectionOrder 中的 "custom:<id>"
-  title: string;              // 模块展示标题，如 "开源社区贡献" / "作品集" / "专利成果"
+  id: string; // 对应 sectionOrder 中的 "custom:<id>"
+  title: string; // 模块展示标题，如 "开源社区贡献" / "作品集" / "专利成果"
   visible: boolean;
   type: 'timeline' | 'list' | 'tags' | 'richtext';
 
@@ -166,8 +174,8 @@ export interface CustomSection {
   timelineItems?: Array<{
     id: string;
     visible: boolean;
-    title: string;            // 主标题（如项目/活动/职务名）
-    subtitle?: string;        // 副标题（如组织/角色）
+    title: string; // 主标题（如项目/活动/职务名）
+    subtitle?: string; // 副标题（如组织/角色）
     location?: string;
     startDate?: string;
     endDate?: string;
@@ -182,8 +190,8 @@ export interface CustomSection {
   listItems?: Array<{
     id: string;
     visible: boolean;
-    label: string;            // 左侧或加粗主项
-    value?: string;           // 右侧或冒号后描述（支持行内 Markdown）
+    label: string; // 左侧或加粗主项
+    value?: string; // 右侧或冒号后描述（支持行内 Markdown）
     date?: string;
     url?: string;
   }>;
@@ -242,7 +250,13 @@ export interface CustomSection {
     "yearsOfExperience": "6年经验",
     "jobStatus": "在职-看机会",
     "links": [
-      { "id": "lnk-1", "platform": "github", "label": "github.com/linzhiyuan", "url": "https://github.com/linzhiyuan", "visible": true }
+      {
+        "id": "lnk-1",
+        "platform": "github",
+        "label": "github.com/linzhiyuan",
+        "url": "https://github.com/linzhiyuan",
+        "visible": true
+      }
     ],
     "customFields": [
       { "id": "cf-1", "label": "英语能力", "value": "CET-6 / 技术文档无障碍读写", "visible": true }

@@ -11,36 +11,36 @@
 
 ### 1.1 岗位方向标签（`category: "role"`）
 
-| Tag ID | 中文名 (`nameZh`) | 英文名 (`nameEn`) | 建议色值 (`color`) |
-| :--- | :--- | :--- | :--- |
-| `role:backend` | 后端 / 架构研发 | Backend & Systems | `#2563EB` |
-| `role:frontend` | 前端 / 客户端研发 | Frontend & Mobile | `#0EA5E9` |
-| `role:fullstack` | 全栈工程师 | Full-Stack | `#4F46E5` |
-| `role:ai-data` | 算法 / AI / 数据 | AI, ML & Data | `#7C3AED` |
-| `role:product` | 产品 / 项目经理 | Product & PM | `#0D9488` |
-| `role:operations` | 运营 / 市场增长 | Operations & Growth | `#EA580C` |
-| `role:design` | UI/UX / 视觉设计 | Design & Creative | `#DB2777` |
-| `role:finance` | 金融 / 咨询 / 法务 | Finance & Consulting | `#334155` |
-| `role:management` | 技术管理 / 高管 | Leadership & Exec | `#1E293B` |
-| `role:academic` | 科研 / 学术申请 | Research & Academic | `#15803D` |
+| Tag ID            | 中文名 (`nameZh`)  | 英文名 (`nameEn`)    | 建议色值 (`color`) |
+| :---------------- | :----------------- | :------------------- | :----------------- |
+| `role:backend`    | 后端 / 架构研发    | Backend & Systems    | `#2563EB`          |
+| `role:frontend`   | 前端 / 客户端研发  | Frontend & Mobile    | `#0EA5E9`          |
+| `role:fullstack`  | 全栈工程师         | Full-Stack           | `#4F46E5`          |
+| `role:ai-data`    | 算法 / AI / 数据   | AI, ML & Data        | `#7C3AED`          |
+| `role:product`    | 产品 / 项目经理    | Product & PM         | `#0D9488`          |
+| `role:operations` | 运营 / 市场增长    | Operations & Growth  | `#EA580C`          |
+| `role:design`     | UI/UX / 视觉设计   | Design & Creative    | `#DB2777`          |
+| `role:finance`    | 金融 / 咨询 / 法务 | Finance & Consulting | `#334155`          |
+| `role:management` | 技术管理 / 高管    | Leadership & Exec    | `#1E293B`          |
+| `role:academic`   | 科研 / 学术申请    | Research & Academic  | `#15803D`          |
 
 ### 1.2 风格调性标签（`category: "style"`）
 
-| Tag ID | 中文名 (`nameZh`) | 英文名 (`nameEn`) | 建议色值 (`color`) |
-| :--- | :--- | :--- | :--- |
-| `style:minimal` | 极简清朗 | Minimalist | `#475569` |
-| `style:ats-friendly` | ATS 机筛友好 | ATS-Friendly | `#059669` |
-| `style:two-column` | 现代双栏 | Two-Column | `#2563EB` |
-| `style:business` | 商务沉稳 | Executive & Formal | `#1E3A8A` |
-| `style:creative` | 创意杂志风 | Editorial & Creative | `#BE185D` |
+| Tag ID               | 中文名 (`nameZh`) | 英文名 (`nameEn`)    | 建议色值 (`color`) |
+| :------------------- | :---------------- | :------------------- | :----------------- |
+| `style:minimal`      | 极简清朗          | Minimalist           | `#475569`          |
+| `style:ats-friendly` | ATS 机筛友好      | ATS-Friendly         | `#059669`          |
+| `style:two-column`   | 现代双栏          | Two-Column           | `#2563EB`          |
+| `style:business`     | 商务沉稳          | Executive & Formal   | `#1E3A8A`          |
+| `style:creative`     | 创意杂志风        | Editorial & Creative | `#BE185D`          |
 
 ### 1.3 求职阶段标签（`category: "stage"`）
 
-| Tag ID | 中文名 (`nameZh`) | 英文名 (`nameEn`) | 建议色值 (`color`) |
-| :--- | :--- | :--- | :--- |
-| `stage:campus` | 校招 / 应届 / 实习 | Campus & Intern | `#16A34A` |
-| `stage:experienced` | 社招资深专家 | Experienced | `#0284C7` |
-| `stage:overseas` | 海外 / 外企投递 | Global & Overseas | `#6366F1` |
+| Tag ID              | 中文名 (`nameZh`)  | 英文名 (`nameEn`) | 建议色值 (`color`) |
+| :------------------ | :----------------- | :---------------- | :----------------- |
+| `stage:campus`      | 校招 / 应届 / 实习 | Campus & Intern   | `#16A34A`          |
+| `stage:experienced` | 社招资深专家       | Experienced       | `#0284C7`          |
+| `stage:overseas`    | 海外 / 外企投递    | Global & Overseas | `#6366F1`          |
 
 > **筛选交互规则**：前端模板广场支持多选标签，并提供「满足任意选中标签（OR，默认）」与「同时满足全部选中标签（AND）」切换，确保岗位交叉筛选精准直观。
 
@@ -49,6 +49,7 @@
 ## 2. 六套精选预置模板视觉与协议蓝图
 
 ### 模板 1：`tech-modern-clean` — 极客清朗单栏（研发主力款）
+
 - **文件路径**：`seeds/templates/tech-modern-clean.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:backend`, `role:fullstack`, `role:ai-data`, `style:minimal`, `style:ats-friendly`, `stage:experienced`
@@ -63,6 +64,7 @@
 ---
 
 ### 模板 2：`tech-sidebar-pro` — 专业深色侧栏双栏（现代工程款）
+
 - **文件路径**：`seeds/templates/tech-sidebar-pro.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:frontend`, `role:fullstack`, `role:ai-data`, `role:product`, `style:two-column`, `stage:experienced`
@@ -78,6 +80,7 @@
 ---
 
 ### 模板 3：`product-executive` — 商务蓝调通栏横幅（产品 / 管理 / 运营款）
+
 - **文件路径**：`seeds/templates/product-executive.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:product`, `role:operations`, `role:management`, `style:business`, `style:two-column`, `stage:experienced`
@@ -93,6 +96,7 @@
 ---
 
 ### 模板 4：`creative-editorial` — 现代杂志左标排版（设计 / 创意 / 市场款）
+
 - **文件路径**：`seeds/templates/creative-editorial.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:design`, `role:frontend`, `role:operations`, `style:creative`, `style:minimal`
@@ -108,6 +112,7 @@
 ---
 
 ### 模板 5：`finance-classic-ats` — 华尔街经典黑白衬线（金融 / 咨询 / 海外投递款）
+
 - **文件路径**：`seeds/templates/finance-classic-ats.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:finance`, `role:management`, `role:product`, `role:backend`, `style:ats-friendly`, `style:business`, `stage:overseas`
@@ -123,6 +128,7 @@
 ---
 
 ### 模板 6：`academic-campus-fresh` — 清雅校园与科研单栏（应届 / 实习 / 学术款）
+
 - **文件路径**：`seeds/templates/academic-campus-fresh.json`
 - **模式**：`declarative`
 - **多标签打标**：`role:academic`, `role:ai-data`, `role:backend`, `role:product`, `style:minimal`, `style:ats-friendly`, `stage:campus`

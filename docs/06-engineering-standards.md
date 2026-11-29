@@ -15,18 +15,18 @@
 
 ### 1.2 跨层命名约定（唯一标准，严禁混用）
 
-| 层级 / 对象 | 命名风格 | 正确示例 |
-| :--- | :--- | :--- |
-| 普通 TS 文件与目录 | `kebab-case` | `template-service.ts`, `user-db-pool.ts`, `custom-html/` |
-| React 组件文件与组件名 | `PascalCase` | `StudioPage.tsx`, `ResumePreviewCanvas.tsx` |
-| React Hooks 文件与函数 | 文件 `use-*.ts`，函数 `useXxx` | `use-active-user.ts` -> `export function useActiveUser()` |
-| 测试文件 | `<domain>.<layer>.test.ts` | `template-cow.integration.test.ts` |
-| TS 类型 / 接口 / Zod Schema | `PascalCase`（Schema 后缀 `Schema`） | `ResumeData`, `ResumeDataSchema` |
-| 常量与错误码 | `UPPER_SNAKE_CASE` | `USER_ID_REGEX`, `SYSTEM_RESOURCE_READONLY` |
-| SQLite 表名与列名 | `snake_case`（表名复数） | `resume_versions`, `template_snapshot_json` |
-| REST API URL 路径 | `kebab-case`（资源名复数） | `/api/v1/resumes/:id/sync-profile` |
-| REST API JSON 字段 | `camelCase` | `originTemplateId`, `canResetToPreset` |
-| CSS 自定义变量（Design Tokens） | `--<group>-<token>` (`kebab-case`) | `--color-primary`, `--space-section-gap` |
+| 层级 / 对象                     | 命名风格                             | 正确示例                                                  |
+| :------------------------------ | :----------------------------------- | :-------------------------------------------------------- |
+| 普通 TS 文件与目录              | `kebab-case`                         | `template-service.ts`, `user-db-pool.ts`, `custom-html/`  |
+| React 组件文件与组件名          | `PascalCase`                         | `StudioPage.tsx`, `ResumePreviewCanvas.tsx`               |
+| React Hooks 文件与函数          | 文件 `use-*.ts`，函数 `useXxx`       | `use-active-user.ts` -> `export function useActiveUser()` |
+| 测试文件                        | `<domain>.<layer>.test.ts`           | `template-cow.integration.test.ts`                        |
+| TS 类型 / 接口 / Zod Schema     | `PascalCase`（Schema 后缀 `Schema`） | `ResumeData`, `ResumeDataSchema`                          |
+| 常量与错误码                    | `UPPER_SNAKE_CASE`                   | `USER_ID_REGEX`, `SYSTEM_RESOURCE_READONLY`               |
+| SQLite 表名与列名               | `snake_case`（表名复数）             | `resume_versions`, `template_snapshot_json`               |
+| REST API URL 路径               | `kebab-case`（资源名复数）           | `/api/v1/resumes/:id/sync-profile`                        |
+| REST API JSON 字段              | `camelCase`                          | `originTemplateId`, `canResetToPreset`                    |
+| CSS 自定义变量（Design Tokens） | `--<group>-<token>` (`kebab-case`)   | `--color-primary`, `--space-section-gap`                  |
 
 ---
 
@@ -55,6 +55,7 @@
 ### 2.3 提交前强制门禁（严禁跳过）
 
 每次提交代码之前必须全部满足：
+
 1. `pnpm typecheck` 零报错。
 2. `pnpm test` 全部通过（含所有对应阶段的 P0/P1 测试用例）。
 3. `git status` 检查确认 **绝不包含 `data/`、`*.db*`、`.env` 或任何用户个人测试数据**。
@@ -66,31 +67,32 @@
 
 所有后端 API 失败响应必须严格遵守信封格式 `{ "ok": false, "error": { "code", "message", "details?" } }`，并使用以下标准错误码：
 
-| Error Code | HTTP Status | 触发场景 |
-| :--- | :---: | :--- |
-| `VALIDATION_ERROR` | `400` | 请求参数、ResumeData 或 TemplateProtocol 未通过 Zod 校验（`details` 返回字段级错误数组） |
-| `INVALID_USER_ID` | `400` | `X-User-Id` 或创建用户 ID 不符合安全正则或命中保留字 |
-| `INVALID_TEMPLATE_SECURITY` | `400` | 模板 `customCss` 含 `@import`/`expression()`/外网 URL 或非法危险构造 |
-| `USER_CONTEXT_REQUIRED` | `401` | 访问用户隔离接口时缺失 `X-User-Id` Header |
-| `SYSTEM_RESOURCE_READONLY` | `403` | 尝试删除系统预置模板、系统标签或直接写入只读系统库 |
-| `FORBIDDEN_ASSET_ACCESS` | `403` | 尝试跨用户读取其他用户的 `assets/` 路径或非法路径穿越 |
-| `USER_NOT_FOUND` | `404` | 指定本地用户不存在 |
-| `TEMPLATE_NOT_FOUND` | `404` | 模板不存在于系统库及当前用户库 |
-| `RESUME_NOT_FOUND` | `404` | 简历工作副本不存在 |
-| `VERSION_NOT_FOUND` | `404` | 历史版本快照不存在 |
-| `ASSET_NOT_FOUND` | `404` | 静态资源不存在 |
-| `USER_ALREADY_EXISTS` | `409` | 创建本地用户时 `id` 已被占用 |
-| `TEMPLATE_ID_CONFLICT` | `409` | 新建自定义模板 `id` 与已有模板冲突 |
-| `PAYLOAD_TOO_LARGE` | `413` | 上传头像超过 5MB 或请求体超限 |
-| `UNSUPPORTED_MEDIA_TYPE` | `415` | 上传文件 MIME 不在 `image/png, image/jpeg, image/webp` 白名单 |
-| `PDF_ENGINE_UNAVAILABLE` | `503` | Playwright Chromium 未安装或不可用（前端据此展示安装提示与浏览器打印兜底） |
-| `INTERNAL_SERVER_ERROR` | `500` | 未预期的服务端内部异常（不向前端泄露堆栈详情） |
+| Error Code                  | HTTP Status | 触发场景                                                                                 |
+| :-------------------------- | :---------: | :--------------------------------------------------------------------------------------- |
+| `VALIDATION_ERROR`          |    `400`    | 请求参数、ResumeData 或 TemplateProtocol 未通过 Zod 校验（`details` 返回字段级错误数组） |
+| `INVALID_USER_ID`           |    `400`    | `X-User-Id` 或创建用户 ID 不符合安全正则或命中保留字                                     |
+| `INVALID_TEMPLATE_SECURITY` |    `400`    | 模板 `customCss` 含 `@import`/`expression()`/外网 URL 或非法危险构造                     |
+| `USER_CONTEXT_REQUIRED`     |    `401`    | 访问用户隔离接口时缺失 `X-User-Id` Header                                                |
+| `SYSTEM_RESOURCE_READONLY`  |    `403`    | 尝试删除系统预置模板、系统标签或直接写入只读系统库                                       |
+| `FORBIDDEN_ASSET_ACCESS`    |    `403`    | 尝试跨用户读取其他用户的 `assets/` 路径或非法路径穿越                                    |
+| `USER_NOT_FOUND`            |    `404`    | 指定本地用户不存在                                                                       |
+| `TEMPLATE_NOT_FOUND`        |    `404`    | 模板不存在于系统库及当前用户库                                                           |
+| `RESUME_NOT_FOUND`          |    `404`    | 简历工作副本不存在                                                                       |
+| `VERSION_NOT_FOUND`         |    `404`    | 历史版本快照不存在                                                                       |
+| `ASSET_NOT_FOUND`           |    `404`    | 静态资源不存在                                                                           |
+| `USER_ALREADY_EXISTS`       |    `409`    | 创建本地用户时 `id` 已被占用                                                             |
+| `TEMPLATE_ID_CONFLICT`      |    `409`    | 新建自定义模板 `id` 与已有模板冲突                                                       |
+| `PAYLOAD_TOO_LARGE`         |    `413`    | 上传头像超过 5MB 或请求体超限                                                            |
+| `UNSUPPORTED_MEDIA_TYPE`    |    `415`    | 上传文件 MIME 不在 `image/png, image/jpeg, image/webp` 白名单                            |
+| `PDF_ENGINE_UNAVAILABLE`    |    `503`    | Playwright Chromium 未安装或不可用（前端据此展示安装提示与浏览器打印兜底）               |
+| `INTERNAL_SERVER_ERROR`     |    `500`    | 未预期的服务端内部异常（不向前端泄露堆栈详情）                                           |
 
 ---
 
 ## 4. 结构化日志与隐私（PII）脱敏规范
 
 后端使用 Fastify 内置 Pino 结构化 JSON 日志：
+
 1. **必打字段**：`requestId`、`method`、`url`、`statusCode`、`durationMs`、`userId`（仅安全 slug，不记录昵称外的敏感信息）、`errorCode`。
 2. **严格 PII 脱敏红线**：**禁止在任何日志级别（含 `debug` / `error`）输出**用户的简历正文（`data_json`）、姓名、手机号、邮箱、期望薪资、出生年月或上传图片 Base64 数据。仅允许记录记录 ID、区块数量、数据字节大小与校验失败字段路径（如 `basics.email`）。
 
@@ -99,11 +101,13 @@
 ## 5. 数据库迁移与演进规范
 
 三套独立数据库迁移脚本分别存放于：
+
 - `apps/server/src/db/migrations/system/`
 - `apps/server/src/db/migrations/registry/`
 - `apps/server/src/db/migrations/user/`
 
 迁移铁律：
+
 1. **文件命名**：`<4位递增序号>_<snake_case描述>.sql`，如 `0001_init.sql`、`0002_add_resume_tags.sql`。
 2. **只增不改**：已经合并进 `main` 的迁移文件严禁事后修改，任何表结构调整必须新增下一个序号的 SQL 文件。
 3. **事务原子执行**：每条迁移在单个事务中执行，并向 `schema_migrations(version, applied_at)` 写入记录；失败则整事务回滚并阻止服务启动。
@@ -114,15 +118,15 @@
 
 环境变量样例维护在仓库根目录 [.env.example](../.env.example)（提交 Git）；本机覆盖文件 `.env` 严格禁止提交 Git。
 
-| 变量名 | 默认值 | 说明 |
-| :--- | :--- | :--- |
-| `PORT` | `3001` | Fastify 后端监听端口 |
-| `HOST` | `127.0.0.1` | 默认仅绑定本机回环地址，保障本地多用户安全 |
-| `DATA_DIR` | `./data` | 运行期 SQLite 与用户资产根目录（测试时覆写为 `os.tmpdir()` 临时目录） |
-| `LOG_LEVEL` | `info` | Pino 日志级别（`debug \| info \| warn \| error`） |
-| `PLAYWRIGHT_MAX_CONCURRENCY` | `2` | PDF 渲染最大并发数 |
-| `PLAYWRIGHT_IDLE_TIMEOUT_MS` | `600000` | 无头浏览器空闲自动回收时间（毫秒，默认 10 分钟） |
-| `VITE_API_BASE_URL` | `http://127.0.0.1:3001` | 前端开发代理与请求基址 |
+| 变量名                       | 默认值                  | 说明                                                                  |
+| :--------------------------- | :---------------------- | :-------------------------------------------------------------------- |
+| `PORT`                       | `3001`                  | Fastify 后端监听端口                                                  |
+| `HOST`                       | `127.0.0.1`             | 默认仅绑定本机回环地址，保障本地多用户安全                            |
+| `DATA_DIR`                   | `./data`                | 运行期 SQLite 与用户资产根目录（测试时覆写为 `os.tmpdir()` 临时目录） |
+| `LOG_LEVEL`                  | `info`                  | Pino 日志级别（`debug \| info \| warn \| error`）                     |
+| `PLAYWRIGHT_MAX_CONCURRENCY` | `2`                     | PDF 渲染最大并发数                                                    |
+| `PLAYWRIGHT_IDLE_TIMEOUT_MS` | `600000`                | 无头浏览器空闲自动回收时间（毫秒，默认 10 分钟）                      |
+| `VITE_API_BASE_URL`          | `http://127.0.0.1:3001` | 前端开发代理与请求基址                                                |
 
 ---
 
@@ -141,6 +145,7 @@
 ## 8. 开发 Agent 阶段交付标准
 
 每个 Phase 交付时，开发 Agent 应完成以下动作：
+
 1. 实现该 Phase 规划模块与对应 [tests/cases/core-acceptance-cases.md](../tests/cases/core-acceptance-cases.md) 中的自动化测试用例。
 2. 运行 `pnpm typecheck` 与 `pnpm test` 确认全部通过，并检查覆盖率达到 [05-testing-standard-and-case-spec.md §6](./05-testing-standard-and-case-spec.md#6-覆盖率与质量门禁要求) 要求。
 3. 若新增了接口字段、配置项或种子文件，同步更新 `docs/` 与 `schemas/` 保持文档即事实。
